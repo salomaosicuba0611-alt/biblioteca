@@ -1,101 +1,82 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biblioteca Graça Divina</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f2f2f2}
-header{background:#1a3a5a;color:white;padding:20px;text-align:center}
-header h1{margin:0}
-header p{opacity:.8}
-.top{padding:15px;max-width:900px;margin:auto}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
-.filtros button{padding:8px 14px;border:none;border-radius:20px;background:white;cursor:pointer}
-.filtros button.ativo{background:#1a3a5a;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:900px;margin:auto}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
-.card{background:white;border-radius:12px;padding:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
-.card h3{margin:8px 0 4px;font-size:16px}
-.card p{margin:0;color:#666;font-size:13px}
-.card b{color:#1a3a5a}
-#modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;padding:15px}
-#modalBox{background:white;width:100%;max-width:450px;border-radius:12px;padding:18px}
-#modalBox img{width:100%;height:220px;object-fit:cover;border-radius:8px}
-.btn{width:100%;padding:12px;background:#1a3a5a;color:white;border:none;border-radius:10px;margin-top:10px;font-size:16px}
-.btn2{width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px}
-</style>
-</head>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Graça Divina | Dádiva Books</title>
+<style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f2f2f2}header{background:#1a3a5a;color:#fff;padding:20px;text-align:center}header h1{margin:0}.badge{background:#ffcc00;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px}.tabs{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}.tabs button{padding:10px 16px;border:none;border-radius:20px;background:#fff;cursor:pointer;font-weight:bold}.tabs button.ativo{background:#1a3a5a;color:#fff}.top{max-width:950px;margin:auto;padding:0 15px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-top:8px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:950px;margin:auto}@media(max-width:550px){.grid{grid-template-columns:1fr}}.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}.card h3{margin:8px 0 4px}.card p{margin:0;color:#666;font-size:13px}.btn{width:100%;padding:11px;background:#1a3a5a;color:#fff;border:none;border-radius:10px;margin-top:8px;font-size:15px}.btnY{background:#ffcc00;color:#000}.btnG{background:#25D366}.btn2{width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px}.box{background:#fff;border-radius:12px;padding:16px;max-width:950px;margin:10px auto}.pag{display:none}.pag.ativo{display:block}#modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;padding:15px;z-index:99}#modalBox{background:#fff;width:100%;max-width:470px;border-radius:12px;padding:18px;max-height:90vh;overflow:auto}#modalBox img{width:100%;height:220px;object-fit:cover;border-radius:8px}.fav{float:right;cursor:pointer;font-size:22px}</style></head>
 <body>
-<header>
-<h1>📚 BIBLIOTECA GRAÇA DIVINA</h1>
-<p>Bem-vindo! Escolha o seu livro</p>
-<button onclick="mostrarTodos()" style="padding:10px 18px;border:none;border-radius:20px;background:#ffcc00;font-weight:bold">Ver Meus Livros</button>
-</header>
+<header><h1>📚 BIBLIOTECA GRAÇA DIVINA</h1><p>📖 Dádiva Books | Livraria & Biblioteca</p><p>S - Editora Dádiva de Deus - S<br>Publicando conhecimento, inspirando vidas. Luanda, Angola</p><span class="badge">Fundador: Salomão Sicuba Habacuc</span><br><br><button onclick="ir('bib')" style="padding:10px 18px;border:none;border-radius:20px;background:#ffcc00;font-weight:bold">Ver Meus Livros</button></header>
 
-<div class="top">
-<input id="pesquisa" oninput="filtrar()" placeholder="🔍 Pesquisar livro... Ex: Bíblia">
-<div class="filtros">
-<button class="ativo" onclick="filtrarCat('Todos',this)">Todos</button>
-<button onclick="filtrarCat('Bíblia',this)">Bíblia</button>
-<button onclick="filtrarCat('Teologia',this)">Teologia</button>
-<button onclick="filtrarCat('Devocional',this)">Devocional</button>
-<button onclick="filtrarCat('Família',this)">Família</button>
-</div>
+<div class="tabs">
+<button id="t-bib" class="ativo" onclick="ir('bib')">📚 Biblioteca Grátis</button>
+<button id="t-loja" onclick="ir('loja')">🛒 Livraria - Comprar</button>
+<button id="t-pag" onclick="ir('pag')">💳 Pagamento</button>
+<button id="t-pub" onclick="ir('pub')">✍️ Publicar</button>
+<button id="t-admin" onclick="ir('admin')">🔐 Admin</button>
+<button onclick="verFav()">⭐ Favoritos (<span id="nFav">0</span>)</button>
 </div>
 
-<div class="grid" id="lista"></div>
-<p id="vazio" style="text-align:center;display:none">Nenhum livro encontrado.</p>
+<div class="top"><input id="pesquisa" oninput="filtrar()" placeholder="🔍 Pesquisar livro... Ex: Bíblia, Maturidade"></div>
+<div class="top" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+<button onclick="filtrarCat('Todos',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#1a3a5a;color:#fff">Todos</button>
+<button onclick="filtrarCat('Bíblia',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#fff">Bíblia</button>
+<button onclick="filtrarCat('Teologia',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#fff">Teologia</button>
+<button onclick="filtrarCat('Devocional',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#fff">Devocional</button>
+<button onclick="filtrarCat('Família',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#fff">Família</button>
+<button onclick="filtrarCat('Poesia',this)" class="fbtn" style="padding:8px 14px;border:none;border-radius:20px;background:#fff">Poesia</button>
+</div>
 
-<div id="modal">
-<div id="modalBox">
-<img id="mImg" src="">
-<h2 id="mTitulo"></h2>
-<p id="mAutor"></p>
-<p id="mDesc"></p>
-<button class="btn" onclick="alert('A abrir o livro... Bom estudo!')">📖 LER LIVRO</button>
-<button class="btn2" onclick="fechar()">Fechar</button>
-</div>
-</div>
+<div id="pag-bib" class="pag ativo"><div class="grid" id="lista"></div><p id="vazio" style="text-align:center;display:none">Nenhum livro encontrado.</p></div>
+<div id="pag-loja" class="pag"><div class="grid" id="listaLoja"></div></div>
+
+<div id="pag-pag" class="pag"><div class="box"><h2>💳 Como Pagar</h2>
+<p><b>1. Angola - Multicaixa Express:</b><br>Escolhe o livro, clica Comprar, faz Express e envia o comprovativo no WhatsApp.</p>
+<p><b>2. Mundo - Wise (Recomendado):</b><br>Leitor em Portugal / Brasil / EUA paga com cartão em Euro / Dólar / Real. Cai na tua Wise e tu envias para Angola em Kwanza. Só precisas de 1 conta Wise.</p>
+<p><b>3. Mundo - PayPal:</b><br>Alternativa para quem já tem PayPal.</p>
+<select id="metodo"><option>Multicaixa Express - Angola</option><option>Wise - Euro / Dólar / Real</option><option>PayPal - Internacional</option></select>
+<input id="nomeCliente" placeholder="O teu nome"><input id="livroCliente" placeholder="Qual livro queres comprar?">
+<button class="btn btnG" onclick="pagar()">✅ Confirmar Pedido no WhatsApp</button>
+<p style="font-size:13px;color:#666">Ao clicar, vai abrir o WhatsApp com o teu pedido pronto. Depois envias o comprovativo do Express ou Wise.</p>
+</div></div>
+
+<div id="pag-pub" class="pag"><div class="box"><h2>✍️ Queres publicar o teu livro?</h2><p>Envia para: <b>salomaosicuba0611@gmail.com</b><br>Tu escolhes o preço. Tu ficas com 60% ou 100%.</p><input id="nomeAutor" placeholder="Teu nome"><input id="tituloAutor" placeholder="Título do livro"><input id="precoAutor" placeholder="Preço - Ex: 1000 Kz"><button class="btn" onclick="alert('Obrigado '+document.getElementById('nomeAutor').value+'! Envia o teu livro para salomaosicuba0611@gmail.com')">📩 Enviar Pedido</button></div></div>
+
+<div id="pag-admin" class="pag"><div class="box"><h2>🔐 Área Admin</h2><p>Senha de teste: <b>1234</b></p><input id="senha" type="password" placeholder="Senha Admin"><button class="btn" onclick="login()">Entrar</button>
+<div id="areaAdmin" style="display:none">
+<h3>➕ Adicionar Livro Novo</h3><input id="nTitulo" placeholder="Título"><input id="nAutor" placeholder="Autor"><input id="nPreco" placeholder="Preço - Ex: 1000 Kz ou Grátis"><select id="nCat"><option>Bíblia</option><option>Teologia</option><option>Devocional</option><option>Família</option><option>Poesia</option></select><select id="nTipo"><option value="gratis">Biblioteca Grátis</option><option value="venda">Livraria - Venda</option></select><textarea id="nDesc" placeholder="Descrição do livro"></textarea>
+<label style="display:block;margin-top:10px"><b>📁 Escolher vários ficheiros (capa / PDF):</b></label><input type="file" id="ficheiros" multiple accept="image/*,.pdf" onchange="lerFicheiros()">
+<p id="infoFicheiros" style="font-size:13px;color:#666">Nenhum ficheiro escolhido.</p>
+<button class="btn btnY" onclick="addLivro()">💾 Guardar Livro</button>
+<p style="font-size:13px">Caixa Express: Mostra o teu Express / IBAN aqui.</p><input id="expressBox" placeholder="Teu número Express / IBAN - Ex: 923 000 000">
+<button class="btn2" onclick="alert('Express guardado: '+document.getElementById('expressBox').value)">Guardar Express</button>
+</div></div></div>
+
+<div id="modal"><div id="modalBox"><span style="float:right;cursor:pointer" onclick="fechar()">❌</span><img id="mImg"><h2 id="mTitulo"></h2><p id="mAutor"></p><p id="mDesc"></p><p id="mPreco"></p><button class="btn" onclick="lerLivro()">📖 LER GRÁTIS / LER CAPÍTULO</button><button class="btn btnY" onclick="comprarDoModal()">🛒 COMPRAR ESTE LIVRO</button><button class="btn2" onclick="fechar()">Fechar</button></div></div>
 
 <script>
 var livros=[
-{titulo:"Bíblia Sagrada",autor:"Almeida",cat:"Bíblia",desc:"A Palavra de Deus completa para o teu estudo diário.",img:"https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=500"},
-{titulo:"Conhecendo a Graça",autor:"Pr. Salomão",cat:"Teologia",desc:"Um estudo profundo sobre a graça de Deus na nossa vida.",img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500"},
-{titulo:"Oração Poderosa",autor:"Graça Divina",cat:"Devocional",desc:"Aprenda a orar com fé e ver Deus a responder.",img:"https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=500"},
-{titulo:"Família Abençoada",autor:"Pr. Salomão",cat:"Família",desc:"Como construir uma família forte na presença de Deus.",img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500"},
-{titulo:"Fé que Vence",autor:"Graça Divina",cat:"Teologia",desc:"Como aumentar a tua fé nos momentos difíceis.",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=500"},
-{titulo:"Devocional Diário",autor:"Graça Divina",cat:"Devocional",desc:"Uma mensagem por dia para começar o dia com Deus.",img:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500"}
+{titulo:"Maturidade Espiritual",autor:"Salomão Sicuba Habacuc",cat:"Teologia",tipo:"venda",preco:"1.000 Kz",desc:"1 Capítulo Grátis. Livro completo para crescer na fé.",img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500"},
+{titulo:"Bíblia Sagrada",autor:"Almeida",cat:"Bíblia",tipo:"gratis",preco:"Grátis",desc:"A Palavra de Deus completa.",img:"https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=500"},
+{titulo:"Poesia e Histórias",autor:"Dádiva Books",cat:"Poesia",tipo:"venda",preco:"500 Kz",desc:"Poesias e histórias que inspiram.",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=500"},
+{titulo:"Oração Poderosa",autor:"Graça Divina",cat:"Devocional",tipo:"gratis",preco:"Grátis",desc:"Aprenda a orar com fé.",img:"https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=500"},
+{titulo:"Família Abençoada",autor:"Pr. Salomão",cat:"Família",tipo:"venda",preco:"1.500 Kz",desc:"Como construir família forte em Deus.",img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500"},
+{titulo:"Devocional Diário",autor:"Graça Divina",cat:"Devocional",tipo:"gratis",preco:"Grátis",desc:"Uma mensagem por dia.",img:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500"}
 ];
-var catAtual="Todos";
-function mostrarTodos(){catAtual="Todos";filtrar();window.scrollTo(0,300);}
-function filtrarCat(c,btn){catAtual=c;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');filtrar();}
-function filtrar(){
-var texto=document.getElementById('pesquisa').value.toLowerCase();
-var lista=document.getElementById('lista');lista.innerHTML="";
-var achados=0;
-for(var i=0;i<livros.length;i++){
-var l=livros[i];
-if((catAtual=="Todos"||l.cat==catAtual) && (l.titulo.toLowerCase().includes(texto)||l.autor.toLowerCase().includes(texto))){
-achados++;
-lista.innerHTML+='<div class="card" onclick="abrir('+i+')"><img src="'+l.img+'"><h3>'+l.titulo+'</h3><p>'+l.autor+' - <b>'+l.cat+'</b></p></div>';
-}
-}
-document.getElementById('vazio').style.display=achados==0?'block':'none';
-}
-function abrir(i){
-var l=livros[i];
-document.getElementById('mImg').src=l.img;
-document.getElementById('mTitulo').innerText=l.titulo;
-document.getElementById('mAutor').innerText=l.autor+" | "+l.cat;
-document.getElementById('mDesc').innerText=l.desc;
-document.getElementById('modal').style.display='flex';
-}
+var catAtual="Todos",livroAtual=0,favs=[];
+function ir(p){document.querySelectorAll('.pag').forEach(e=>e.classList.remove('ativo'));document.getElementById('pag-'+p).classList.add('ativo');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('ativo'));var t=document.getElementById('t-'+p);if(t)t.classList.add('ativo');window.scrollTo(0,200);filtrar();}
+function filtrarCat(c,btn){catAtual=c;document.querySelectorAll('.fbtn').forEach(b=>{b.style.background='#fff';b.style.color='#000'});btn.style.background='#1a3a5a';btn.style.color='#fff';filtrar();}
+function filtrar(){var texto=document.getElementById('pesquisa').value.toLowerCase();var lista=document.getElementById('lista'),loja=document.getElementById('listaLoja');lista.innerHTML="";loja.innerHTML="";var ach=0;
+for(var i=0;i<livros.length;i++){var l=livros[i];if((catAtual=="Todos"||l.cat==catAtual)&&(l.titulo.toLowerCase().includes(texto)||l.autor.toLowerCase().includes(texto))){ach++;
+var card='<div class="card"><span class="fav" onclick="favoritar('+i+')">⭐</span><img src="'+l.img+'" onclick="abrir('+i+')"><h3>'+l.titulo+'</h3><p>'+l.autor+' - <b>'+l.cat+'</b> - <b>'+l.preco+'</b></p><button class="btn" onclick="abrir('+i+')">Ver Livro</button></div>';
+if(l.tipo=="gratis")lista.innerHTML+=card; else loja.innerHTML+=card;}}
+document.getElementById('vazio').style.display=ach==0?'block':'none';}
+function abrir(i){livroAtual=i;var l=livros[i];document.getElementById('mImg').src=l.img;document.getElementById('mTitulo').innerText=l.titulo;document.getElementById('mAutor').innerText=l.autor+" | "+l.cat;document.getElementById('mDesc').innerText=l.desc;document.getElementById('mPreco').innerText="Preço: "+l.preco;document.getElementById('modal').style.display='flex';}
 function fechar(){document.getElementById('modal').style.display='none';}
+function lerLivro(){alert('A abrir: '+livros[livroAtual].titulo+' - Bom estudo!');}
+function comprarDoModal(){document.getElementById('livroCliente').value=livros[livroAtual].titulo+' - '+livros[livroAtual].preco;fechar();ir('pag');}
+function pagar(){var m=document.getElementById('metodo').value;var n=document.getElementById('nomeCliente').value;var lv=document.getElementById('livroCliente').value;alert('Pedido: '+lv+'\nNome: '+n+'\nPagamento: '+m+'\n\nVai abrir WhatsApp. Envia o comprovativo do Express / Wise.');window.open('https://wa.me/244900000000?text=Olá, quero comprar: '+encodeURIComponent(lv)+' | Pagamento: '+m+' | Nome: '+n,'_blank');}
+function favoritar(i){if(!favs.includes(i))favs.push(i);document.getElementById('nFav').innerText=favs.length;alert('Guardado nos Favoritos: '+livros[i].titulo);}
+function verFav(){if(favs.length==0){alert('Ainda não tens favoritos. Clica na estrela ⭐');return;}var t="Teus Favoritos:\n";favs.forEach(i=>t+="- "+livros[i].titulo+"\n");alert(t);}
+function login(){if(document.getElementById('senha').value=="1234"){document.getElementById('areaAdmin').style.display='block';alert('Bem-vindo Admin Salomão!');}else alert('Senha errada. Tenta 1234');}
+function lerFicheiros(){var f=document.getElementById('ficheiros').files;document.getElementById('infoFicheiros').innerText=f.length+" ficheiro(s) escolhido(s): "+Array.from(f).map(x=>x.name).join(', ');}
+function addLivro(){var t=document.getElementById('nTitulo').value;if(!t){alert('Escreve o título');return;}livros.push({titulo:t,autor:document.getElementById('nAutor').value||'Salomão',cat:document.getElementById('nCat').value,tipo:document.getElementById('nTipo').value,preco:document.getElementById('nPreco').value||'Grátis',desc:document.getElementById('nDesc').value||'Novo livro Dádiva Books',img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500"});filtrar();alert('Livro guardado: '+t);}
 filtrar();
-</script>
-</body>
-</html>
+</script></body></html>
