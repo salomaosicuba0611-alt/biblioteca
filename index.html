@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Graça Divina</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f2f2}
+header{background:#1a3a5a;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+header p{opacity:.8}
+.top{padding:15px;max-width:900px;margin:auto}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.filtros button{padding:8px 14px;border:none;border-radius:20px;background:white;cursor:pointer}
+.filtros button.ativo{background:#1a3a5a;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:900px;margin:auto}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+.card{background:white;border-radius:12px;padding:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.card h3{margin:8px 0 4px;font-size:16px}
+.card p{margin:0;color:#666;font-size:13px}
+.card b{color:#1a3a5a}
+#modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;padding:15px}
+#modalBox{background:white;width:100%;max-width:450px;border-radius:12px;padding:18px}
+#modalBox img{width:100%;height:220px;object-fit:cover;border-radius:8px}
+.btn{width:100%;padding:12px;background:#1a3a5a;color:white;border:none;border-radius:10px;margin-top:10px;font-size:16px}
+.btn2{width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 BIBLIOTECA GRAÇA DIVINA</h1>
+<p>Bem-vindo! Escolha o seu livro</p>
+<button onclick="mostrarTodos()" style="padding:10px 18px;border:none;border-radius:20px;background:#ffcc00;font-weight:bold">Ver Meus Livros</button>
+</header>
+
+<div class="top">
+<input id="pesquisa" oninput="filtrar()" placeholder="🔍 Pesquisar livro... Ex: Bíblia">
+<div class="filtros">
+<button class="ativo" onclick="filtrarCat('Todos',this)">Todos</button>
+<button onclick="filtrarCat('Bíblia',this)">Bíblia</button>
+<button onclick="filtrarCat('Teologia',this)">Teologia</button>
+<button onclick="filtrarCat('Devocional',this)">Devocional</button>
+<button onclick="filtrarCat('Família',this)">Família</button>
+</div>
+</div>
+
+<div class="grid" id="lista"></div>
+<p id="vazio" style="text-align:center;display:none">Nenhum livro encontrado.</p>
+
+<div id="modal">
+<div id="modalBox">
+<img id="mImg" src="">
+<h2 id="mTitulo"></h2>
+<p id="mAutor"></p>
+<p id="mDesc"></p>
+<button class="btn" onclick="alert('A abrir o livro... Bom estudo!')">📖 LER LIVRO</button>
+<button class="btn2" onclick="fechar()">Fechar</button>
+</div>
+</div>
+
+<script>
+var livros=[
+{titulo:"Bíblia Sagrada",autor:"Almeida",cat:"Bíblia",desc:"A Palavra de Deus completa para o teu estudo diário.",img:"https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=500"},
+{titulo:"Conhecendo a Graça",autor:"Pr. Salomão",cat:"Teologia",desc:"Um estudo profundo sobre a graça de Deus na nossa vida.",img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500"},
+{titulo:"Oração Poderosa",autor:"Graça Divina",cat:"Devocional",desc:"Aprenda a orar com fé e ver Deus a responder.",img:"https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=500"},
+{titulo:"Família Abençoada",autor:"Pr. Salomão",cat:"Família",desc:"Como construir uma família forte na presença de Deus.",img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500"},
+{titulo:"Fé que Vence",autor:"Graça Divina",cat:"Teologia",desc:"Como aumentar a tua fé nos momentos difíceis.",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=500"},
+{titulo:"Devocional Diário",autor:"Graça Divina",cat:"Devocional",desc:"Uma mensagem por dia para começar o dia com Deus.",img:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500"}
+];
+var catAtual="Todos";
+function mostrarTodos(){catAtual="Todos";filtrar();window.scrollTo(0,300);}
+function filtrarCat(c,btn){catAtual=c;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');filtrar();}
+function filtrar(){
+var texto=document.getElementById('pesquisa').value.toLowerCase();
+var lista=document.getElementById('lista');lista.innerHTML="";
+var achados=0;
+for(var i=0;i<livros.length;i++){
+var l=livros[i];
+if((catAtual=="Todos"||l.cat==catAtual) && (l.titulo.toLowerCase().includes(texto)||l.autor.toLowerCase().includes(texto))){
+achados++;
+lista.innerHTML+='<div class="card" onclick="abrir('+i+')"><img src="'+l.img+'"><h3>'+l.titulo+'</h3><p>'+l.autor+' - <b>'+l.cat+'</b></p></div>';
+}
+}
+document.getElementById('vazio').style.display=achados==0?'block':'none';
+}
+function abrir(i){
+var l=livros[i];
+document.getElementById('mImg').src=l.img;
+document.getElementById('mTitulo').innerText=l.titulo;
+document.getElementById('mAutor').innerText=l.autor+" | "+l.cat;
+document.getElementById('mDesc').innerText=l.desc;
+document.getElementById('modal').style.display='flex';
+}
+function fechar(){document.getElementById('modal').style.display='none';}
+filtrar();
+</script>
+</body>
+</html>
