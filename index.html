@@ -5,122 +5,192 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Biblioteca Graça Divina</title>
 <style>
-*{box-sizing:border-box;touch-action:manipulation;font-family:Arial,sans-serif}
-body{margin:0;background:#07182e;color:#fff}
-header{text-align:center;padding:28px 16px 20px;background:linear-gradient(#0b3d91,#07182e);background-size:cover;background-position:center}
-#logo{width:110px;height:110px;border-radius:50%;background:#fff;color:#0b3d91;display:flex;align-items:center;justify-content:center;margin:auto;font-size:30px;font-weight:bold;border:4px solid #d4af37;overflow:hidden}
-#logo img{width:100%;height:100%;object-fit:cover}
-h1{color:#f5d76e;font-family:Georgia,serif;letter-spacing:2px;margin:14px 0 4px;cursor:pointer}
+*{box-sizing:border-box;touch-action:manipulation;font-family:Arial,sans-serif;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#07182e;color:#fff;padding-bottom:125px}
+header{text-align:center;padding:26px 16px 18px;background:linear-gradient(#0b3d91,#07182e);background-size:cover;background-position:center}
+#logo{width:115px;height:115px;border-radius:50%;background:#fff;color:#0b3d91;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;font-weight:bold;border:4px solid #d4af37;overflow:hidden;font-size:34px}
+#logo small{font-size:15px}#logo img{width:100%;height:100%;object-fit:cover}
+h1{color:#f5d76e;font-family:Georgia,serif;letter-spacing:2px;margin:12px 0 4px;cursor:pointer}
 .sub{color:#dbeafe}
-nav{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding:12px;background:#0a2547;position:sticky;top:0}
-nav button,.btn{background:#d4af37;border:0;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
-input,select{width:92%;max-width:520px;padding:13px;border-radius:25px;border:0;margin:14px auto;display:block}
-section{padding:18px 14px}
-h2{color:#f5d76e;font-family:Georgia,serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lang button{background:#fff;border:0;padding:7px 12px;border-radius:16px;font-weight:bold;margin:10px 3px;cursor:pointer}
+input,select{width:92%;max-width:520px;padding:13px;border-radius:25px;border:0;margin:10px auto;display:block}
+.cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.cartao{border-radius:16px;padding:22px 6px;text-align:center;font-weight:bold;cursor:pointer;font-size:17px}
+.cartao span{font-size:36px;display:block}
+.c1{background:linear-gradient(#2563eb,#1e3a8a)}.c2{background:linear-gradient(#16a34a,#14532d)}.c3{background:linear-gradient(#9333ea,#581c87)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px}
+.cats button,.btn{background:#d4af37;border:0;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
+section{padding:8px 14px}h2{color:#f5d76e;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
 .card{background:#102f57;border-radius:14px;padding:12px;text-align:center}
-.cover{height:190px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:14px;font-family:Georgia,serif;font-weight:bold;font-size:19px}
-.card a{color:#07182e;background:#d4af37;text-decoration:none;display:inline-block;padding:9px 14px;border-radius:18px;font-weight:bold;margin-top:8px}
+.cover{height:180px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:14px;font-family:Georgia,serif;font-weight:bold;font-size:19px}
+.card button{border:0;padding:9px 12px;border-radius:18px;font-weight:bold;margin:4px;cursor:pointer;background:#d4af37}
+.trad button{background:#fff;padding:6px 10px}
 #admin{display:none;background:#fff;color:#111;margin:16px;padding:18px;border-radius:16px}
 #admin input,#admin select{border:1px solid #ccc;width:100%}
-footer{text-align:center;padding:24px;color:#bfdbfe}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;align-items:center;justify-content:center;padding:18px}
+.caixa{background:#fff;color:#111;border-radius:18px;padding:24px;text-align:center;max-width:420px;width:100%}
+.caixa a{display:block;background:#16a34a;color:#fff;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold;margin:10px 0}
+#banner{position:fixed;bottom:58px;left:0;right:0;background:#d4af37;color:#111;text-align:center;padding:12px;font-weight:bold;z-index:10;cursor:pointer}
+#menu{position:fixed;bottom:0;left:0;right:0;background:#0a2547;display:flex;justify-content:space-around;padding:9px 0;z-index:11}
+#menu div{text-align:center;font-size:12px;cursor:pointer}#menu span{font-size:22px;display:block}
+.social{text-align:center;padding:16px}.social a{color:#fff;background:#0b3d91;padding:10px 13px;border-radius:20px;text-decoration:none;display:inline-block;margin:4px}
+footer{text-align:center;padding:20px;color:#bfdbfe}
 </style>
 </head>
 <body>
 <header id="topo">
-<div id="logo">BGD</div>
+<div id="logo">✝️📖<small>BGD</small></div>
 <h1 id="titulo">BIBLIOTECA<br>GRAÇA DIVINA</h1>
-<div class="sub">Fé, escola, juventude e conhecimento para todos</div>
-<input id="busca" placeholder="Pesquisar Bíblia, gramática, desporto..." oninput="mostrar()">
+<div class="sub" id="subtitulo">Conhecimento que transforma vidas</div>
+<div class="lang">
+<button onclick="lingua('pt')">PT</button><button onclick="lingua('en')">EN</button>
+<button onclick="lingua('es')">ES</button><button onclick="lingua('fr')">FR</button>
+</div>
+<input id="busca" placeholder="Pesquisar livros, autores..." oninput="mostrar()">
 </header>
-<nav>
-<button onclick="filtrar('Todos')">Início</button>
-<button onclick="filtrar('Biblioteca')">Biblioteca Grátis</button>
-<button onclick="filtrar('Escola')">Área Escolar</button>
-<button onclick="filtrar('Dicionários')">Dicionários</button>
-<button onclick="filtrar('Juventude')">Juventude</button>
-<button onclick="filtrar('Desporto')">Desporto</button>
-<button onclick="filtrar('Sociedade')">Sociedade</button>
-<button onclick="filtrar('Livraria')">Livraria</button>
-<button onclick="filtrar('Editora')">Editora</button>
-</nav>
+
+<div class="cartoes">
+<div class="cartao c1" onclick="abrirArea('Biblioteca')"><span>📚</span><div id="tBib">Biblioteca Grátis</div></div>
+<div class="cartao c2" onclick="abrirArea('Livraria')"><span>🛒</span><div id="tLiv">Livraria</div></div>
+<div class="cartao c3" onclick="abrirArea('Editora')"><span>✍️</span><div id="tEdi">Editora</div></div>
+</div>
 
 <div id="admin">
 <h2 style="color:#0b3d91">Administração</h2>
-<p>Link da imagem do logotipo:</p><input id="inLogo" placeholder="https://...">
-<p>Link da imagem do fundo/capa:</p><input id="inFundo" placeholder="https://...">
-<button class="btn" onclick="guardarVisual()">Guardar logotipo e fundo</button>
+<p>Teu WhatsApp (ex: 2449XXXXXXXX):</p><input id="inWhats">
+<p>Multicaixa Express / IBAN:</p><input id="inPago">
+<p>Link do logotipo:</p><input id="inLogo">
+<p>Link do fundo/capa:</p><input id="inFundo">
+<button class="btn" onclick="guardarTudo()">Guardar tudo</button>
 <button class="btn" onclick="removerCapa()">Remover capa</button>
-<hr>
-<p>Adicionar livro:</p>
-<input id="inTitulo" placeholder="Título do livro">
-<input id="inAutor" placeholder="Autor">
-<input id="inLink" placeholder="Link do PDF ou leitura">
-<select id="inArea"><option>Biblioteca</option><option>Escola</option><option>Dicionários</option><option>Juventude</option><option>Desporto</option><option>Sociedade</option><option>Livraria</option><option>Editora</option></select>
+<hr><p>Adicionar livro (publica em PT e traduz EN/ES/FR):</p>
+<input id="inTitulo" placeholder="Título"><input id="inAutor" placeholder="Autor">
+<input id="inLink" placeholder="Link do PDF ou leitura"><input id="inPreco" placeholder="Preço (vazio = grátis)">
+<select id="inArea"><option>Igreja</option><option>Escola</option><option>Mundo</option><option>Juventude</option><option>Desporto</option><option>Sociedade</option><option>Livraria</option><option>Editora</option></select>
 <button class="btn" onclick="addLivro()">Adicionar livro</button>
-<p><b>Bancos / Pagamentos:</b> dados de pagamento da Livraria.</p>
-<p><b>Redes sociais:</b> Facebook, Instagram, WhatsApp e YouTube.</p>
-<button class="btn" onclick="document.getElementById('admin').style.display='none'">Fechar Administração</button>
+<button class="btn" onclick="document.getElementById('admin').style.display='none'">Fechar</button>
+</div>
+
+<div class="cats" id="cats">
+<button onclick="filtrar('Todos')">✨ Destaques</button>
+<button onclick="filtrar('Igreja')">⛪ Igreja</button>
+<button onclick="filtrar('Escola')">🎓 Escola</button>
+<button onclick="filtrar('Mundo')">🌍 Mundo</button>
+<button onclick="filtrar('Juventude')">🧑 Juventude</button>
+<button onclick="filtrar('Desporto')">⚽ Desporto</button>
+<button onclick="filtrar('Sociedade')">🏙️ Sociedade</button>
 </div>
 
 <section><h2 id="nomeArea">Destaques</h2><div class="grid" id="lista"></div></section>
-<footer>Biblioteca Graça Divina<br>Ler, aprender e crescer</footer>
+
+<div class="social">
+<h2 id="tSegue">Segue-nos</h2>
+<a href="https://www.facebook.com/profile.php?id=100066830873105" target="_blank">Facebook - Dádiva de Deus</a>
+<a href="https://www.instagram.com/salomao_habacuc_" target="_blank">Instagram</a>
+<a href="https://youtube.com" target="_blank">YouTube</a>
+<a href="https://tiktok.com" target="_blank">TikTok</a>
+<a href="#" onclick="whats('Olá, vim da Biblioteca Graça Divina');return false">WhatsApp</a>
+</div>
+<footer>Biblioteca Graça Divina <span onclick="abrirAdmin()" style="cursor:pointer;font-size:22px">•</span></footer>
+<div id="banner" onclick="whats('Olá, quero ANUNCIAR na Biblioteca Graça Divina')">📢 ANUNCIE AQUI</div>
+<nav id="menu">
+<div onclick="abrirArea('Todos')"><span>🏠</span>Início</div>
+<div onclick="abrirArea('Biblioteca')"><span>📚</span>Biblioteca</div>
+<div onclick="abrirArea('Livraria')"><span>🛒</span>Livraria</div>
+<div onclick="abrirArea('Editora')"><span>✍️</span>Editora</div>
+<div onclick="document.querySelector('.social').scrollIntoView()"><span>👤</span>Perfil</div>
+</nav>
+
+<div class="modal" id="modalAnuncio"><div class="caixa">
+<h2 style="color:#0b3d91">ANUNCIE AQUI</h2>
+<p>A tua igreja, escola ou negócio visto por todos os leitores.</p>
+<p>O livro abre em <b id="conta">5</b> segundos...</p>
+<a href="#" onclick="whats('Olá, quero anunciar na Biblioteca');return false">Quero anunciar</a>
+<button class="btn" id="btnContinuar" disabled onclick="continuarLeitura()">Aguarda...</button>
+</div></div>
+
+<div class="modal" id="modalPago"><div class="caixa">
+<h2 style="color:#0b3d91" id="pagoTitulo">Comprar</h2><p id="pagoPreco"></p>
+<p><b>Pagamento:</b><br><span id="pagoDados">Multicaixa Express / Transferência</span></p>
+<p>Depois de pagar, manda o comprovativo no WhatsApp.</p>
+<a href="#" onclick="whats('Olá, paguei e quero enviar o comprovativo');return false">Enviar comprovativo</a>
+<button class="btn" onclick="fechar('modalPago')">Fechar</button>
+</div></div>
 
 <script>
-let area="Todos";
+let area="Todos",linkAtual="#";
 let livros=[
-{t:"Bíblia Sagrada Almeida",a:"Bíblia Normal",c:"Biblioteca",cor:"#7c2d12",l:"https://www.bible.com/pt/bible/212/GEN.1.ARC"},
-{t:"Bíblia de Estudo",a:"Estudo e comentários",c:"Biblioteca",cor:"#1e3a8a",l:"https://www.bible.com/pt"},
-{t:"Bíblia Jovem",a:"Linguagem simples",c:"Biblioteca",cor:"#065f46",l:"https://www.bible.com/pt/bible/129/GEN.1.NVI"},
-{t:"Novo Testamento",a:"Evangelhos e Cartas",c:"Biblioteca",cor:"#581c87",l:"https://www.bible.com/pt/bible/212/MAT.1.ARC"},
-{t:"Hinário Cristão",a:"Cânticos da Igreja",c:"Biblioteca",cor:"#9d174d",l:"https://archive.org/search?query=hinario+cristao"},
-{t:"Conhecimento de Deus",a:"Teologia",c:"Biblioteca",cor:"#0f766e",l:"https://archive.org/search?query=teologia+crista"},
-{t:"Doutrina Cristã",a:"Fundamentos da fé",c:"Biblioteca",cor:"#334155",l:"https://archive.org/search?query=doutrina+crista"},
-{t:"História da Igreja",a:"Igreja primitiva e Reforma",c:"Biblioteca",cor:"#854d0e",l:"https://archive.org/search?query=historia+da+igreja"},
-{t:"Língua Portuguesa",a:"Livro escolar",c:"Escola",cor:"#0369a1",l:"https://archive.org/search?query=lingua+portuguesa+escolar"},
-{t:"Gramática Portuguesa",a:"Gramática completa",c:"Escola",cor:"#0e7490",l:"https://archive.org/search?query=gramatica+portuguesa"},
+{t:"Bíblia Sagrada Almeida",a:"Bíblia Normal",c:"Igreja",cor:"#7c2d12",l:"https://www.bible.com/pt/bible/212/GEN.1.ARC"},
+{t:"Bíblia de Estudo",a:"Estudo e comentários",c:"Igreja",cor:"#1e3a8a",l:"https://www.bible.com/pt"},
+{t:"Bíblia Jovem",a:"Linguagem simples",c:"Igreja",cor:"#065f46",l:"https://www.bible.com/pt/bible/129/GEN.1.NVI"},
+{t:"Hinário Cristão",a:"Cânticos da Igreja",c:"Igreja",cor:"#9d174d",l:"https://archive.org/search?query=hinario+cristao"},
+{t:"Teologia e Doutrina",a:"Conhecimento de Deus",c:"Igreja",cor:"#0f766e",l:"https://archive.org/search?query=teologia+crista"},
+{t:"História da Igreja",a:"Igreja primitiva e Reforma",c:"Igreja",cor:"#854d0e",l:"https://archive.org/search?query=historia+da+igreja"},
+{t:"Gramática Portuguesa",a:"Área Escolar",c:"Escola",cor:"#0e7490",l:"https://archive.org/search?query=gramatica+portuguesa"},
 {t:"Matemática Escolar",a:"Exercícios e estudo",c:"Escola",cor:"#1d4ed8",l:"https://archive.org/search?query=matematica+escolar"},
-{t:"História de Angola",a:"Pesquisa escolar",c:"Escola",cor:"#b91c1c",l:"https://archive.org/search?query=historia+de+angola"},
-{t:"Geografia",a:"Angola e o mundo",c:"Escola",cor:"#15803d",l:"https://archive.org/search?query=geografia+escolar"},
-{t:"Ciências da Natureza",a:"Pesquisa escolar",c:"Escola",cor:"#65a30d",l:"https://archive.org/search?query=ciencias+da+natureza"},
-{t:"Dicionário de Português",a:"Dicionário escolar",c:"Dicionários",cor:"#7e22ce",l:"https://www.dicio.com.br/"},
-{t:"Dicionário Inglês-Português",a:"Tradução de palavras",c:"Dicionários",cor:"#be185d",l:"https://dictionary.cambridge.org/pt/dicionario/ingles-portugues/"},
-{t:"Dicionário Bíblico",a:"Palavras da Bíblia",c:"Dicionários",cor:"#92400e",l:"https://archive.org/search?query=dicionario+biblico"},
+{t:"Dicionário de Português",a:"Dicionário escolar",c:"Escola",cor:"#7e22ce",l:"https://www.dicio.com.br/"},
+{t:"Dicionário Inglês-Português",a:"Tradução",c:"Escola",cor:"#be185d",l:"https://dictionary.cambridge.org/pt/dicionario/ingles-portugues/"},
+{t:"Histórias de Moçambique",a:"Contos moçambicanos",c:"Mundo",cor:"#15803d",l:"https://archive.org/search?query=mocambique+historias"},
+{t:"Literatura Moçambicana",a:"Autores de Moçambique",c:"Mundo",cor:"#166534",l:"https://archive.org/search?query=literatura+mocambicana"},
+{t:"História de Angola",a:"Angola",c:"Mundo",cor:"#b91c1c",l:"https://archive.org/search?query=historia+de+angola"},
+{t:"Contos de África",a:"Histórias africanas",c:"Mundo",cor:"#92400e",l:"https://archive.org/search?query=contos+africa"},
+{t:"Clássicos do Brasil",a:"Brasil",c:"Mundo",cor:"#15803d",l:"https://archive.org/search?query=literatura+brasileira"},
+{t:"Clássicos de Portugal",a:"Portugal",c:"Mundo",cor:"#991b1b",l:"https://archive.org/search?query=literatura+portuguesa"},
+{t:"Clássicos do Mundo",a:"Livros do mundo inteiro",c:"Mundo",cor:"#1e40af",l:"https://www.gutenberg.org/browse/languages/pt"},
 {t:"Juventude com Propósito",a:"Jovens e futuro",c:"Juventude",cor:"#ea580c",l:"https://archive.org/search?query=juventude"},
-{t:"Orientação Vocacional",a:"Escolher profissão",c:"Juventude",cor:"#0891b2",l:"https://archive.org/search?query=orientacao+vocacional"},
 {t:"Futebol e Desporto",a:"História e regras",c:"Desporto",cor:"#16a34a",l:"https://archive.org/search?query=futebol+desporto"},
-{t:"Saúde e Exercício",a:"Corpo saudável",c:"Desporto",cor:"#059669",l:"https://archive.org/search?query=saude+exercicio"},
 {t:"Sociedade e Cidadania",a:"Conhecimento da sociedade",c:"Sociedade",cor:"#475569",l:"https://archive.org/search?query=cidadania+sociedade"},
-{t:"História da Sociedade",a:"Povos e culturas",c:"Sociedade",cor:"#78350f",l:"https://archive.org/search?query=historia+sociedade"},
-{t:"Os Teus Livros",a:"Adiciona na Administração",c:"Livraria",cor:"#14532d",l:"#"},
-{t:"Publica o Teu Livro",a:"Editora Graça Divina",c:"Editora",cor:"#713f12",l:"#"}
+{t:"Livro Premium",a:"Livraria",c:"Livraria",cor:"#14532d",l:"#",p:"2.500 Kz"},
+{t:"Publica o Teu Livro",a:"Editora Graça Divina",c:"Editora",cor:"#713f12",l:"#",p:"Pedir orçamento"}
 ];
-let extras=JSON.parse(localStorage.getItem("livrosBGD")||"[]");
-livros=livros.concat(extras);
-function filtrar(x){area=x;document.getElementById("nomeArea").textContent=x=="Todos"?"Destaques":x;mostrar()}
+let extras=JSON.parse(localStorage.getItem("livrosBGD")||"[]");livros=livros.concat(extras);
+const textos={
+pt:{sub:"Conhecimento que transforma vidas",bib:"Biblioteca Grátis",liv:"Livraria",edi:"Editora",segue:"Segue-nos",ler:"Ler agora"},
+en:{sub:"Knowledge that transforms lives",bib:"Free Library",liv:"Bookstore",edi:"Publisher",segue:"Follow us",ler:"Read now"},
+es:{sub:"Conocimiento que transforma vidas",bib:"Biblioteca Gratis",liv:"Librería",edi:"Editorial",segue:"Síguenos",ler:"Leer ahora"},
+fr:{sub:"La connaissance qui transforme des vies",bib:"Bibliothèque Gratuite",liv:"Librairie",edi:"Éditeur",segue:"Suivez-nous",ler:"Lire maintenant"}};
+let lerTexto="Ler agora";
+function lingua(x){let t=textos[x];document.getElementById("subtitulo").textContent=t.sub;
+document.getElementById("tBib").textContent=t.bib;document.getElementById("tLiv").textContent=t.liv;
+document.getElementById("tEdi").textContent=t.edi;document.getElementById("tSegue").textContent=t.segue;lerTexto=t.ler;mostrar()}
+function whats(m){let n=localStorage.getItem("whatsBGD")||"";window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank")}
+function abrirArea(x){if(x=="Biblioteca"){area="Todos";document.getElementById("nomeArea").textContent="Biblioteca Grátis"}else{area=x;document.getElementById("nomeArea").textContent=x=="Todos"?"Destaques":x}mostrar();window.scrollTo(0,520)}
+function filtrar(x){area=x;document.getElementById("nomeArea").textContent=x=="Todos"?"Destaques":x=="Mundo"?"🌍 Mundo - todos os países":x;mostrar()}
 function mostrar(){
 let q=document.getElementById("busca").value.toLowerCase(),html="";
-livros.filter(b=>(area=="Todos"||b.c==area)&&(b.t+" "+b.a+" "+b.c).toLowerCase().includes(q)).forEach(b=>{
-html+=`<div class="card"><div class="cover" style="background:${b.cor}">${b.t}</div><p><b>${b.t}</b><br>${b.a}<br>${b.c}</p><a href="${b.l}" target="_blank">Ler agora</a></div>`});
-document.getElementById("lista").innerHTML=html||"<p>Nenhum livro encontrado.</p>";
-}
+livros.forEach((b,i)=>{
+let dentro=area=="Todos"?!b.p:area=="Biblioteca"?!b.p:b.c==area;
+if(!dentro||!(b.t+" "+b.a+" "+b.c).toLowerCase().includes(q))return;
+let botao=b.p?`<button onclick="comprar(${i})">Comprar ${b.p}</button>`:`<button onclick="ler(${i})">${lerTexto}</button>`;
+html+=`<div class="card"><div class="cover" style="background:${b.cor}">${b.t}</div><p><b>${b.t}</b><br>${b.a}<br>${b.c}</p>${botao}<div class="trad">🌐 <button onclick="traduzir(${i},'en')">EN</button><button onclick="traduzir(${i},'es')">ES</button><button onclick="traduzir(${i},'fr')">FR</button></div></div>`});
+document.getElementById("lista").innerHTML=html||"<p>Nenhum livro encontrado.</p>"}
+function ler(i){linkAtual=livros[i].l;let s=5;document.getElementById("modalAnuncio").style.display="flex";
+let btn=document.getElementById("btnContinuar");btn.disabled=true;btn.textContent="Aguarda...";
+document.getElementById("conta").textContent=s;
+let iv=setInterval(()=>{s--;document.getElementById("conta").textContent=s;
+if(s<=0){clearInterval(iv);btn.disabled=false;btn.textContent="Continuar para o livro"}},1000)}
+function continuarLeitura(){fechar("modalAnuncio");window.open(linkAtual,"_blank")}
+function traduzir(i,l){window.open("https://translate.google.com/translate?sl=pt&tl="+l+"&u="+encodeURIComponent(livros[i].l),"_blank")}
+function comprar(i){document.getElementById("pagoTitulo").textContent=livros[i].t;
+document.getElementById("pagoPreco").textContent="Preço: "+livros[i].p;
+document.getElementById("pagoDados").textContent=localStorage.getItem("pagoBGD")||"Multicaixa Express / Transferência";
+document.getElementById("modalPago").style.display="flex"}
+function fechar(id){document.getElementById(id).style.display="none"}
+function abrirAdmin(){let s=prompt("Senha da Administração:");if(s=="1234"){document.getElementById("admin").style.display="block";window.scrollTo(0,300)}else if(s!==null)alert("Senha errada")}
 let cliques=0,tempo;
-document.getElementById("titulo").onclick=function(){
-cliques++;clearTimeout(tempo);tempo=setTimeout(()=>cliques=0,1500);
-if(cliques>=3){cliques=0;let s=prompt("Senha da Administração:");if(s=="1234"){document.getElementById("admin").style.display="block"}else alert("Senha errada")}
-};
-function guardarVisual(){
+document.getElementById("titulo").onclick=function(){cliques++;clearTimeout(tempo);tempo=setTimeout(()=>cliques=0,1500);if(cliques>=3){cliques=0;abrirAdmin()}};
+function guardarTudo(){
+let w=document.getElementById("inWhats").value,p=document.getElementById("inPago").value;
 let l=document.getElementById("inLogo").value,f=document.getElementById("inFundo").value;
+if(w)localStorage.setItem("whatsBGD",w.replace(/\D/g,""));if(p)localStorage.setItem("pagoBGD",p);
 if(l){localStorage.setItem("logoBGD",l);document.getElementById("logo").innerHTML=`<img src="${l}">`}
-if(f){localStorage.setItem("fundoBGD",f);document.getElementById("topo").style.backgroundImage=`url(${f})`}
-alert("Guardado!");
-}
+if(f){localStorage.setItem("fundoBGD",f);document.getElementById("topo").style.backgroundImage=`url(${f})`}alert("Guardado!")}
 function removerCapa(){localStorage.removeItem("fundoBGD");document.getElementById("topo").style.backgroundImage="none"}
 function addLivro(){
-let b={t:document.getElementById("inTitulo").value,a:document.getElementById("inAutor").value,l:document.getElementById("inLink").value||"#",c:document.getElementById("inArea").value,cor:"#1d4ed8"};
+let b={t:document.getElementById("inTitulo").value,a:document.getElementById("inAutor").value,l:document.getElementById("inLink").value||"#",p:document.getElementById("inPreco").value,c:document.getElementById("inArea").value,cor:"#1d4ed8"};
 if(!b.t)return alert("Escreve o título");
-extras.push(b);localStorage.setItem("livrosBGD",JSON.stringify(extras));livros.push(b);mostrar();alert("Livro adicionado!");
-}
+extras.push(b);localStorage.setItem("livrosBGD",JSON.stringify(extras));livros.push(b);mostrar();alert("Livro adicionado!")}
 let lg=localStorage.getItem("logoBGD"),fd=localStorage.getItem("fundoBGD");
 if(lg)document.getElementById("logo").innerHTML=`<img src="${lg}">`;
 if(fd)document.getElementById("topo").style.backgroundImage=`url(${fd})`;
@@ -128,4 +198,3 @@ mostrar();
 </script>
 </body>
 </html>
-
