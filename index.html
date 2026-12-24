@@ -1,125 +1,101 @@
-<!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Biblioteca Graça Divina</title>
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca Graça Divina - Dádiva de Deus</title>
+<meta name="description" content="Biblioteca cristã em Angola. Livros grátis e pagos, Bíblia, Teologia, Administração. Anuncie aqui.">
 <style>
-body{font-family:Arial;margin:0;background:#f4f6fb;background-size:cover;background-position:center}
-header{background:#123a8a;color:#fff;text-align:center;padding:20px}
-header img{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#fff}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;background:#fff;position:sticky;top:0}
-button{background:#f5b301;border:0;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.card{background:#fff;margin:12px;padding:15px;border-radius:15px;box-shadow:0 2px 8px #0002}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
-.book{background:#fff;border-radius:12px;padding:12px;text-align:center}
-.book img{width:100%;height:180px;object-fit:cover;border-radius:8px;background:#ddd}
-input,select,textarea{width:95%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-.hidden{display:none}.preco{color:green;font-weight:bold;font-size:18px}
+body{font-family:Arial,sans-serif;font-size:20px;margin:0;background:#111;color:#fff;line-height:1.5}
+header{text-align:center;padding:20px;background:linear-gradient(#3a2a00,#111)}
+h1{font-size:42px;color:gold;margin:10px}h2{font-size:32px;color:gold}button,input,select,textarea{font-size:20px;padding:14px;margin:6px;border-radius:12px;width:92%;max-width:520px}
+button{background:gold;color:#000;font-weight:bold;border:0;cursor:pointer}.btn{display:inline-block;background:#222;color:#fff;padding:14px 18px;margin:6px;border-radius:12px;text-decoration:none;font-size:20px;border:1px solid gold}
+.card{background:#1e1e1e;margin:14px;padding:18px;border-radius:16px;border:1px solid #444}.ad{background:#fff;color:#000;text-align:center;padding:22px;margin:14px;border-radius:16px}
+img.logo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid gold}nav{text-align:center;background:#000;padding:10px;position:sticky;top:0}
+nav button{width:auto}.hide{display:none}.price{color:#7CFC00;font-size:26px;font-weight:bold}
 </style></head><body>
-<header id="topo">
-<img id="logo" src="https://cdn-icons-png.flaticon.com/512/29/29302.png">
-<h1>BIBLIOTECA GRAÇA DIVINA</h1>
-<img id="perfil" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:60px;height:60px">
-<p>Fundador: Salomão Sicuba Habacuc<br>WhatsApp: 952242618 | Express: 930388037<br>salomaosicuba0611@gmail.com</p>
-</header>
-<nav>
-<button onclick="show('inicio')">Início</button>
-<button onclick="show('gratis')">Biblioteca Grátis</button>
-<button onclick="show('loja')">Livraria</button>
-<button onclick="show('meus')">Meus Livros</button>
-<button onclick="show('publicar')">Publicar</button>
-<button onclick="show('admin')">Admin</button>
-</nav>
+<header><img class="logo" id="logo" src=""><h1>📚 BIBLIOTECA GRAÇA DIVINA</h1>
+<p style="font-size:24px">Fundador: <b>Salomão Sicuba Habacuc</b><br>Dádiva de Deus 🙏 Mc16:15</p>
+<div>
+<a class="btn" href="https://www.facebook.com/100007900952277">Facebook</a>
+<a class="btn" href="https://www.instagram.com/salomao_habacuc_">Instagram</a>
+<a class="btn" href="https://www.threads.com/@salomao_habacuc_">Threads</a>
+<a class="btn" href="https://www.tiktok.com/@dadiva_de_deus.ao">TikTok Dádiva de Deus</a>
+<a class="btn" href="https://wa.me/244952242618">WhatsApp 952242618</a>
+<a class="btn" href="mailto:salomaosicuba0611@gmail.com">Email</a></div></header>
+<nav><button onclick="show('inicio')">Início</button><button onclick="show('livros')">Livros</button><button onclick="show('planos')">Planos</button><button onclick="show('anuncie')">Anuncie</button><button onclick="show('correcao')">Correção</button><button onclick="show('perfil')">Meu Perfil</button><button onclick="show('admin')">Admin 🔒</button></nav>
 
-<div class="card">
-<input id="busca" placeholder="🔍 Pesquisar: Administração, Bíblia, Oração..." oninput="render()">
-<select id="cat" onchange="render()">
-<option>Todos</option><option>Bíblia</option><option>Teologia</option>
-<option>Administração</option><option>Devocional</option><option>Família</option><option>Poesia</option>
-</select></div>
+<section id="inicio"><div class="ad" id="ad1"></div>
+<div class="card"><h2>Bem-vindo</h2><p>Livros cristãos grátis e pagos. Bíblia, Teologia, Administração, Devocional, Família e Poesia.</p>
+<input id="search" placeholder="🔎 Pesquisar livro..." oninput="render()"></div><div id="homeBooks"></div></section>
 
-<section id="inicio"><div class="grid" id="listaInicio"></div></section>
-<section id="gratis" class="hidden"><h2 style="text-align:center">Biblioteca Grátis</h2><div class="grid" id="listaGratis"></div></section>
-<section id="loja" class="hidden"><h2 style="text-align:center">Livraria</h2><div class="grid" id="listaLoja"></div></section>
-<section id="meus" class="hidden"><h2 style="text-align:center">Meus Livros Publicados</h2><div class="grid" id="listaMeus"></div></section>
+<section id="livros" class="hide"><h2 style="text-align:center">Livros</h2>
+<select id="cat" onchange="render()"><option>Todas</option><option>Bíblia</option><option>Teologia</option><option>Administração</option><option>Devocional</option><option>Família</option><option>Poesia</option></select>
+<div id="bookList"></div><div class="ad" id="ad2"></div></section>
 
-<section id="publicar" class="hidden"><div class="card">
-<h2>Publicar o Meu Livro</h2>
-<input id="pNome" placeholder="Teu nome"><input id="pTel" placeholder="Teu WhatsApp">
-<input id="pTitulo" placeholder="Título do livro"><input id="pAutor" placeholder="Autor">
-<select id="pCat"><option>Teologia</option><option>Administração</option><option>Bíblia</option><option>Devocional</option><option>Família</option><option>Poesia</option></select>
-<select id="pTipo"><option value="gratis">Grátis</option><option value="pago">Pago</option></select>
-<input id="pPreco" type="number" placeholder="Preço Kz (se for pago)">
-<input id="pLink" placeholder="Link do livro PDF (Google Drive)">
-<label>Capa do livro:</label><input type="file" accept="image/*" onchange="lerFoto(this,'capaPub')">
-<button onclick="publicar()">PUBLICAR AGORA</button>
-</div></section>
+<section id="planos" class="hide"><div class="card"><h2>Planos para Ler</h2><div id="plans"></div>
+<h2>Pagamentos</h2><p>Nome legal: <b>Salomão João Sicuba</b><br>Express: <b>930388037</b><br>WhatsApp: <b>952242618</b><br>Western Union / MoneyGram: Salomão João Sicuba, Angola<br><span id="payExtra"></span></p>
+<input id="accessCode" placeholder="Código de acesso Semana/Mês"><button onclick="useCode()">Ativar Código</button>
+<a class="btn" href="https://wa.me/244952242618?text=Quero%20pagar%20plano%20da%20Biblioteca%20Graca%20Divina">Pagar pelo WhatsApp</a></div></section>
 
-<section id="admin" class="hidden"><div class="card">
-<h2>Admin</h2>
-<div id="login"><input id="pin" type="password" placeholder="PIN Admin">
-<button onclick="entrar()">Entrar</button></div>
-<div id="painel" class="hidden">
-<h3>Trocar Imagens</h3>
-<label>Logotipo:</label><input type="file" accept="image/*" onchange="trocarImg(this,'logo')">
-<label>Foto de Perfil:</label><input type="file" accept="image/*" onchange="trocarImg(this,'perfil')">
-<label>Fundo do Site:</label><input type="file" accept="image/*" onchange="trocarFundo(this)">
-<h3>Adicionar Livro</h3>
-<input id="aTitulo" placeholder="Título"><input id="aAutor" placeholder="Autor">
-<select id="aCat"><option>Teologia</option><option>Administração</option><option>Bíblia</option><option>Devocional</option><option>Família</option><option>Poesia</option></select>
-<select id="aTipo"><option value="gratis">Grátis</option><option value="pago">Pago</option></select>
-<input id="aPreco" type="number" placeholder="Preço Kz">
-<input id="aLink" placeholder="Link PDF para abrir">
-<label>Capa:</label><input type="file" accept="image/*" onchange="lerFoto(this,'capaAdmin')">
-<button onclick="addAdmin()">Adicionar Livro</button>
-<h3>Remover Livros</h3><div id="adminLivros"></div>
-<h3>Utilizadores / Autores</h3><div id="adminUsers"></div>
+<section id="anuncie" class="hide"><div class="card"><h2>📢 ANUNCIE AQUI</h2>
+<p>A sua empresa na Biblioteca Graça Divina, Dádiva de Deus. Leitores cristãos em Angola.</p><div id="adPrices"></div>
+<a class="btn" href="https://wa.me/244952242618?text=Quero%20anunciar%20na%20Biblioteca%20Graca%20Divina">Quero Anunciar</a></div></section>
+
+<section id="correcao" class="hide"><div class="card"><h2>Correção de Livros</h2><div id="corrPrice"></div>
+<textarea id="txt" rows="7" placeholder="Cola texto pequeno para correção rápida"></textarea>
+<button onclick="correct()">Corrigir Texto</button><textarea id="txtOut" rows="7" placeholder="Texto corrigido"></textarea>
+<a class="btn" href="https://wa.me/244952242618?text=Quero%20correcao%20completa%20do%20meu%20livro%20com%20IA">Enviar Livro Completo pelo WhatsApp</a></div></section>
+
+<section id="perfil" class="hide"><div class="card"><h2>Perfil do Leitor</h2>
+<p>O perfil fica pendente até o Fundador aprovar.</p>
+<input id="rName" placeholder="Teu nome"><input id="rPhone" placeholder="Teu WhatsApp">
+<button onclick="registerReader()">Criar Perfil</button><p id="rStatus"></p>
+<h2>Publicar Livro</h2><input id="bTitle" placeholder="Título"><select id="bCat"><option>Bíblia</option><option>Teologia</option><option>Administração</option><option>Devocional</option><option>Família</option><option>Poesia</option></select>
+<select id="bType"><option value="gratis">Grátis</option><option value="pago">Pago</option><option value="privado">Privado - Cofre</option></select>
+<input id="bPrice" type="number" placeholder="Preço Kz"><textarea id="bText" placeholder="Texto do livro"></textarea>
+<button onclick="addBook()">Publicar / Guardar</button></div></section>
+
+<section id="admin" class="hide"><div class="card"><h2>Admin 🔒</h2>
+<input id="pin" type="password" placeholder="PIN"><button onclick="login()">Entrar</button>
+<div id="adminArea" class="hide">
+<h2>Meus Preços Editáveis</h2>
+<label>Plano Semana Kz</label><input id="pWeek" type="number"><label>Plano Mês Kz</label><input id="pMonth" type="number">
+<label>Anúncio Semana Kz</label><input id="pAdWeek" type="number"><label>Anúncio Mês Kz</label><input id="pAdMonth" type="number">
+<label>Correção Livro Kz</label><input id="pCorr" type="number">
+<h2>Pagamentos Manuais</h2><input id="payoneer" placeholder="Email Payoneer - só email, sem senha">
+<input id="wise" placeholder="Wise - só email/dados de receber, sem senha">
+<input id="adText" placeholder="Texto do anúncio da empresa">
+<button onclick="saveSettings()">Guardar Preços e Pagamentos</button>
+<h2>Criar Código Acesso</h2><button onclick="makeCode()">Criar Código Semana/Mês</button><p id="newCode"></p>
+<h2>Leitores Pendentes</h2><div id="readers"></div>
+<h2>🔒 Cofre Privado</h2><div id="vault"></div>
+<h2>Remover Livros</h2><div id="adminBooks"></div>
 </div></div></section>
 
 <script>
-const WA="244952242618";
-let capaPub="",capaAdmin="";
-let padrao=[
-{titulo:"Bíblia Sagrada",autor:"Almeida",cat:"Bíblia",tipo:"gratis",preco:0,link:"https://www.bibliaonline.com.br/acf",capa:"https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400",meu:false},
-{titulo:"Administração da Igreja",autor:"Salomão Sicuba",cat:"Administração",tipo:"gratis",preco:0,link:"https://www.bibliaonline.com.br/acf/1co/14",capa:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400",meu:false},
-{titulo:"Maturidade Espiritual",autor:"Salomão Sicuba Habacuc",cat:"Teologia",tipo:"pago",preco:500,link:"",capa:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400",meu:true},
-{titulo:"Oração Poderosa",autor:"Autor Cristão",cat:"Devocional",tipo:"pago",preco:1000,link:"",capa:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400",meu:false},
-{titulo:"Devocional Diário",autor:"Graça Divina",cat:"Devocional",tipo:"gratis",preco:0,link:"https://www.bibliaonline.com.br/acf/sl/1",capa:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400",meu:false}
-];
-let livros=JSON.parse(localStorage.getItem("livrosGD")||"null")||padrao;
-let users=JSON.parse(localStorage.getItem("usersGD")||"[]");
-function salvar(){localStorage.setItem("livrosGD",JSON.stringify(livros));localStorage.setItem("usersGD",JSON.stringify(users))}
-function show(id){["inicio","gratis","loja","meus","publicar","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");render()}
-function card(l,i){
-let btn=l.tipo=="gratis"?`<button onclick="window.open('${l.link||'#'}','_blank')">📖 ABRIR LIVRO</button>`
-:`<button onclick="comprar(${i})">🛒 COMPRAR</button>`;
-return `<div class="book"><img src="${l.capa}"><h3>${l.titulo}</h3><p>${l.autor}<br>${l.cat}</p>
-<p class="preco">${l.tipo=="gratis"?"GRÁTIS":l.preco+" Kz"}</p>${btn}</div>`}
-function filtrar(arr){let b=busca.value.toLowerCase(),c=cat.value;
-return arr.filter(l=>(c=="Todos"||l.cat==c)&&(l.titulo+" "+l.autor+" "+l.cat).toLowerCase().includes(b))}
-function render(){
-listaInicio.innerHTML=filtrar(livros).map(l=>card(l,livros.indexOf(l))).join("")||"Nenhum livro encontrado";
-listaGratis.innerHTML=filtrar(livros.filter(l=>l.tipo=="gratis")).map(l=>card(l,livros.indexOf(l))).join("")||"Vazio";
-listaLoja.innerHTML=filtrar(livros.filter(l=>l.tipo=="pago")).map(l=>card(l,livros.indexOf(l))).join("")||"Vazio";
-listaMeus.innerHTML=livros.filter(l=>l.meu).map(l=>card(l,livros.indexOf(l))).join("")||"Ainda não publicaste nenhum livro";
-adminLivros.innerHTML=livros.map((l,i)=>`<p>${l.titulo} (${l.tipo}) <button onclick="removerLivro(${i})">❌ Remover</button></p>`).join("");
-adminUsers.innerHTML=users.map((u,i)=>`<p>${u.nome} - ${u.tel} <button onclick="removerUser(${i})">❌ Remover</button></p>`).join("")||"Sem utilizadores";
-}
-function comprar(i){let l=livros[i];let msg=`Olá, quero comprar: ${l.titulo} - ${l.preco} Kz. Pago por Express 930388037`;
-window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`)}
-function lerFoto(input,qual){let r=new FileReader();r.onload=e=>{if(qual=="capaPub")capaPub=e.target.result;else capaAdmin=e.target.result};r.readAsDataURL(input.files[0])}
-function publicar(){
-if(!pTitulo.value)return alert("Põe o título");
-livros.unshift({titulo:pTitulo.value,autor:pAutor.value||pNome.value,cat:pCat.value,tipo:pTipo.value,preco:+pPreco.value||0,link:pLink.value,capa:capaPub||"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400",meu:true});
-users.unshift({nome:pNome.value,tel:pTel.value});salvar();alert("✅ Publicado! Já aparece em Meus Livros");show("meus")}
-function entrar(){if(pin.value=="1234"){login.classList.add("hidden");painel.classList.remove("hidden");render()}else alert("PIN errado")}
-function addAdmin(){livros.unshift({titulo:aTitulo.value,autor:aAutor.value,cat:aCat.value,tipo:aTipo.value,preco:+aPreco.value||0,link:aLink.value,capa:capaAdmin||"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400",meu:true});salvar();render();alert("Livro adicionado")}
-function removerLivro(i){if(confirm("Remover este livro?")){livros.splice(i,1);salvar();render()}}
-function removerUser(i){users.splice(i,1);salvar();render()}
-function trocarImg(input,id){let r=new FileReader();r.onload=e=>{document.getElementById(id).src=e.target.result;localStorage.setItem(id,e.target.result)};r.readAsDataURL(input.files[0])}
-function trocarFundo(input){let r=new FileReader();r.onload=e=>{document.body.style.backgroundImage=`url(${e.target.result})`;localStorage.setItem("fundo",e.target.result)};r.readAsDataURL(input.files[0])}
-if(localStorage.logo)logo.src=localStorage.logo;
-if(localStorage.perfil)perfil.src=localStorage.perfil;
-if(localStorage.fundo)document.body.style.backgroundImage=`url(${localStorage.fundo})`;
-salvar();render();
+let S=JSON.parse(localStorage.getItem('bgd')||'null')||{pWeek:500,pMonth:1500,pAdWeek:2000,pAdMonth:5000,pCorr:3000,payoneer:'',wise:'',adText:'📢 ANUNCIE AQUI - A sua empresa aqui',codes:[],readers:[],
+books:[{t:'Bíblia Sagrada',c:'Bíblia',type:'gratis',price:0,text:'No princípio criou Deus os céus e a terra. Génesis 1:1'},
+{t:'Administração Cristã',c:'Administração',type:'gratis',price:0,text:'Administrar é servir com ordem, verdade e responsabilidade.'},
+{t:'O Obreiro Aprovado',c:'Teologia',type:'pago',price:1000,text:'Livro pago. Ativa plano ou compra pelo WhatsApp.'}]};
+function save(){localStorage.setItem('bgd',JSON.stringify(S));render()}
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide')}
+function canRead(){return localStorage.getItem('access')=='sim'}
+function bookHTML(b,i){let locked=b.type=='pago'&&!canRead();return `<div class="card"><h2>${b.t}</h2><p>${b.c} - ${b.type}</p><p class="price">${b.type=='pago'?b.price+' Kz':'Grátis'}</p><p>${locked?'🔒 Paga plano Semana/Mês ou compra pelo WhatsApp 952242618':b.text}</p></div>`}
+function render(){let q=(document.getElementById('search').value||'').toLowerCase(),cat=document.getElementById('cat').value;
+let list=S.books.filter(b=>b.type!='privado'&&b.t.toLowerCase().includes(q)&&(cat=='Todas'||b.c==cat));
+bookList.innerHTML=list.map(bookHTML).join('')||'<p style="text-align:center">Nenhum livro</p>';homeBooks.innerHTML=list.slice(0,3).map(bookHTML).join('');
+ad1.innerHTML=ad2.innerHTML=`<h2>${S.adText}</h2><p>Anúncio Semana: ${S.pAdWeek} Kz | Mês: ${S.pAdMonth} Kz</p><a class="btn" href="https://wa.me/244952242618">Quero Anunciar</a>`;
+plans.innerHTML=`<p class="price">1 Semana: ${S.pWeek} Kz</p><p class="price">1 Mês: ${S.pMonth} Kz</p>`;
+adPrices.innerHTML=`<p class="price">1 Semana: ${S.pAdWeek} Kz<br>1 Mês: ${S.pAdMonth} Kz</p>`;
+corrPrice.innerHTML=`<p class="price">Correção completa: ${S.pCorr} Kz</p>`;
+payExtra.innerHTML=(S.payoneer?`Payoneer: ${S.payoneer}<br>`:'Payoneer: em breve<br>')+(S.wise?`Wise: ${S.wise}`:'Wise: em breve');
+vault.innerHTML=S.books.filter(b=>b.type=='privado').map(bookHTML).join('')||'Cofre vazio';
+adminBooks.innerHTML=S.books.map((b,i)=>`<p>${b.t} <button onclick="S.books.splice(${i},1);save()">Remover</button></p>`).join('');
+readers.innerHTML=S.readers.map((r,i)=>`<p>${r.name} ${r.phone} - ${r.status} <button onclick="S.readers[${i}].status='Aprovado';save()">Aprovar</button><button onclick="S.readers.splice(${i},1);save()">Remover</button></p>`).join('')||'Sem leitores';
+['pWeek','pMonth','pAdWeek','pAdMonth','pCorr','payoneer','wise','adText'].forEach(id=>document.getElementById(id).value=S[id]);}
+function addBook(){S.books.push({t:bTitle.value,c:bCat.value,type:bType.value,price:+bPrice.value||0,text:bText.value});save();alert('Livro guardado')}
+function registerReader(){S.readers.push({name:rName.value,phone:rPhone.value,status:'Pendente'});save();rStatus.innerText='⏳ Perfil pendente. Aguarda aprovação do Fundador.'}
+function login(){if(pin.value=='1234'){adminArea.classList.remove('hide');render()}else alert('PIN errado')}
+function saveSettings(){['pWeek','pMonth','pAdWeek','pAdMonth','pCorr'].forEach(id=>S[id]=+document.getElementById(id).value);S.payoneer=payoneer.value;S.wise=wise.value;S.adText=adText.value;save();alert('Guardado')}
+function makeCode(){let c='BGD'+Math.random().toString(36).slice(2,8).toUpperCase();S.codes.push(c);save();newCode.innerText='Código para dar ao leitor: '+c}
+function useCode(){if(S.codes.includes(accessCode.value.trim())){localStorage.setItem('access','sim');alert('Acesso ativado');render()}else alert('Código inválido')}
+function correct(){let t=txt.value.replace(/\s+/g,' ').replace(/\b(\w+) \1\b/gi,'$1').trim();t=t.charAt(0).toUpperCase()+t.slice(1);if(t&&!/[.!?]$/.test(t))t+='.';txtOut.value=t}
+render();
 </script></body></html>
-
