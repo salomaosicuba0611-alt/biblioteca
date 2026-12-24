@@ -99,3 +99,4 @@ function useCode(){if(S.codes.includes(accessCode.value.trim())){localStorage.se
 function correct(){let t=txt.value.replace(/\s+/g,' ').replace(/\b(\w+) \1\b/gi,'$1').trim();t=t.charAt(0).toUpperCase()+t.slice(1);if(t&&!/[.!?]$/.test(t))t+='.';txtOut.value=t}
 render();
 </script></body></html>
+
