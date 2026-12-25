@@ -4,49 +4,53 @@
 <title>Biblioteca Graça Divina</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#07182e;color:#fff;padding-bottom:140px;font-size:19px}
-header{text-align:center;padding:24px 16px;background:linear-gradient(#0b3d91,#07182e)}
+body{margin:0;background:#07182e;color:#fff;padding-bottom:155px;font-size:20px;background-size:cover;background-position:center;background-attachment:fixed}
+header{text-align:center;padding:24px 16px;background:rgba(11,61,145,.88)}
 #logo{width:120px;height:145px;border-radius:50%;background:#fff8e7;color:#8a6d1f;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;font-weight:bold;border:4px solid #d4af37;font-size:36px;overflow:hidden}
 #logo img{width:100%;height:100%;object-fit:cover}
-h1{font-family:Georgia,serif;letter-spacing:2px;margin:10px 0 2px;font-size:36px}h1 span{color:#f5d76e}
-.sub{color:#f5d76e;font-style:italic;font-family:Georgia,serif;font-size:21px}
-button{cursor:pointer;font-size:18px}
+h1{font-family:Georgia,serif;letter-spacing:2px;margin:10px 0 2px;font-size:37px}h1 span{color:#f5d76e}
+.sub{color:#f5d76e;font-style:italic;font-family:Georgia,serif;font-size:22px}
+#leitores{background:#0a2547;border:2px solid #d4af37;border-radius:20px;padding:10px;margin:12px auto;max-width:430px;font-weight:bold}
+button{cursor:pointer;font-size:19px}
 .lang button{background:#fff;border:0;padding:9px 15px;border-radius:16px;font-weight:bold;margin:12px 3px}
-input,select{width:94%;max-width:540px;padding:16px;border-radius:25px;border:0;margin:10px auto;display:block;font-size:19px}
+input,select{width:94%;max-width:540px;padding:16px;border-radius:25px;border:0;margin:10px auto;display:block;font-size:20px}
 .cartoes{padding:14px;display:grid;gap:14px}
 .cartao{border-radius:18px;padding:26px 20px;cursor:pointer}
-.cartao h3{margin:0 0 8px;font-family:Georgia,serif;font-size:31px}
-.cartao p{margin:0 0 16px;font-size:20px}.cartao button{border:0;padding:12px 20px;border-radius:22px;font-weight:bold}
+.cartao h3{margin:0 0 8px;font-family:Georgia,serif;font-size:32px}
+.cartao p{margin:0 0 16px;font-size:21px}.cartao button{border:0;padding:12px 20px;border-radius:22px;font-weight:bold}
 .c1{background:linear-gradient(120deg,#0b3d91,#2563eb)}.c1 button{background:#3b82f6;color:#fff}
 .c2{background:linear-gradient(120deg,#f5d76e,#d4af37);color:#3a2c00}.c2 button{background:#0b3d91;color:#fff}
 .c3{background:linear-gradient(120deg,#581c87,#9333ea)}.c3 button{background:#a855f7;color:#fff}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:10px}
-.cats button,.btn{background:#d4af37;border:0;padding:12px 17px;border-radius:20px;font-weight:bold;white-space:nowrap}
-section{padding:8px 14px}h2{font-family:Georgia,serif;font-size:30px}
+#pagamento{background:#fff;color:#111;margin:0 14px;padding:18px;border-radius:16px;text-align:center;font-size:20px;line-height:1.6}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px}
+.cats button,.btn{background:#d4af37;border:0;padding:13px 18px;border-radius:20px;font-weight:bold;white-space:nowrap}
+section{padding:8px 14px}h2{font-family:Georgia,serif;font-size:31px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
-.card{background:#102f57;border-radius:14px;padding:12px;text-align:center;font-size:18px}
-.cover{height:195px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;font-family:Georgia,serif;font-weight:bold;font-size:23px}
-.cover small{font-size:15px;margin-top:10px;font-weight:normal}
+.card{background:rgba(16,47,87,.95);border-radius:14px;padding:12px;text-align:center;font-size:19px}
+.cover{height:195px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;font-family:Georgia,serif;font-weight:bold;font-size:24px}
+.cover small{font-size:16px;margin-top:10px;font-weight:normal}
 .card button{border:0;padding:11px 14px;border-radius:18px;font-weight:bold;margin:4px;background:#d4af37}
 .trad button{background:#fff;padding:8px 12px}
-#admin{display:none;background:#fff;color:#111;margin:16px;padding:18px;border-radius:16px}
-#admin input,#admin select{border:1px solid #ccc;width:100%}
+#admin{display:none;background:#fff;color:#111;margin:14px;padding:20px;border-radius:16px;font-size:20px}
+#admin h3{background:#0b3d91;color:#fff;padding:12px;border-radius:12px}
+#admin input,#admin select{border:2px solid #bbb;width:100%;max-width:none;margin:8px 0 16px;border-radius:14px}
 #areaAdmin{display:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;align-items:center;justify-content:center;padding:18px}
-.caixa{background:#fff;color:#111;border-radius:18px;padding:24px;text-align:center;max-width:430px;width:100%;font-size:19px}
+.caixa{background:#fff;color:#111;border-radius:18px;padding:24px;text-align:center;max-width:430px;width:100%;font-size:20px;line-height:1.6}
 .caixa a{display:block;background:#16a34a;color:#fff;padding:14px;border-radius:25px;text-decoration:none;font-weight:bold;margin:10px 0}
-#banner{position:fixed;bottom:68px;left:0;right:0;background:#d4af37;color:#111;text-align:center;padding:14px;font-weight:bold;z-index:10;font-size:19px}
+#banner{position:fixed;bottom:76px;left:0;right:0;background:#d4af37;color:#111;text-align:center;padding:17px;font-weight:bold;z-index:10;font-size:24px}
 #menu{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#334155;display:flex;justify-content:space-around;padding:10px 0;z-index:11}
-#menu div{text-align:center;font-size:15px;cursor:pointer}#menu span{font-size:26px;display:block}
-.social{text-align:center;padding:16px}.social a{color:#fff;background:#0b3d91;padding:12px 15px;border-radius:20px;text-decoration:none;display:inline-block;margin:4px;font-size:18px}
-footer{text-align:center;padding:20px;font-size:19px}
-#btnAdmin{background:#d4af37;border:0;border-radius:50%;width:66px;height:66px;font-size:30px}
+#menu div{text-align:center;font-size:17px;font-weight:bold;cursor:pointer}#menu span{font-size:30px;display:block}
+.social{text-align:center;padding:16px}.social a{color:#fff;background:#0b3d91;padding:12px 15px;border-radius:20px;text-decoration:none;display:inline-block;margin:4px;font-size:19px}
+footer{text-align:center;padding:20px}
+#btnAdmin{background:#d4af37;border:0;border-radius:50%;width:70px;height:70px;font-size:32px}
 </style></head>
 <body>
 <header>
 <div id="logo">✝️📖<small>BGD</small></div>
 <h1>BIBLIOTECA<br><span>GRAÇA DIVINA</span></h1>
 <div class="sub" id="sub">Conhecimento que transforma vidas</div>
+<div id="leitores">👥 Leitores: <span id="numLeitores">...</span></div>
 <div class="lang"><button onclick="lingua('pt')">PT</button><button onclick="lingua('en')">EN</button><button onclick="lingua('es')">ES</button><button onclick="lingua('fr')">FR</button></div>
 <input id="busca" placeholder="Procurar livros, autores, temas..." oninput="mostrar()">
 </header>
@@ -55,119 +59,18 @@ footer{text-align:center;padding:20px;font-size:19px}
 <div class="cartao c2" onclick="abrirArea('Livraria')"><h3>📚 Livraria</h3><p>Bíblia, devocionais, literatura cristã e muito mais</p><button>Explorar loja →</button></div>
 <div class="cartao c3" onclick="abrirArea('Editora')"><h3>✍️ Editora</h3><p>Publicamos obras que edificam e inspiram</p><button>Conhecer a Editora →</button></div>
 </div>
+<div id="pagamento">💳 <b>Pagamento na Livraria</b><br><span id="pagamentoDados"></span>
+Depois de pagar, manda o comprovativo no WhatsApp.</div>
 <div id="admin"><h2>Administração</h2>
 <div id="login"><p>Escreve a senha:</p><input id="senha" type="password" placeholder="Senha">
 <button class="btn" onclick="entrar()">Entrar</button></div>
 <div id="areaAdmin">
-<p>Teu WhatsApp (2449XXXXXXXX):</p><input id="inW">
-<p>Multicaixa Express / IBAN:</p><input id="inP">
-<p>Link do logotipo:</p><input id="inL">
-<button class="btn" onclick="guardar()">Guardar tudo</button><hr>
-<p>Adicionar livro:</p><input id="inT" placeholder="Título"><input id="inA" placeholder="Autor">
-<input id="inLink" placeholder="Link do livro"><input id="inPreco" placeholder="Preço (vazio = grátis)">
-<select id="inC"><option>Igreja</option><option>Escola</option><option>Filosofia</option><option>Mundo</option><option>Juventude</option><option>Desporto</option><option>Sociedade</option><option>Livraria</option><option>Editora</option></select>
-<button class="btn" onclick="add()">Adicionar livro</button></div>
-<br><button class="btn" onclick="admin.style.display='none'">Fechar</button></div>
-<div class="cats">
-<button onclick="filtrar('Todos')">✨ Destaques</button><button onclick="filtrar('Igreja')">⛪ Igreja</button>
-<button onclick="filtrar('Escola')">🎓 Escola</button><button onclick="filtrar('Filosofia')">🏛️ Filosofia</button>
-<button onclick="filtrar('Mundo')">🌍 Mundo</button><button onclick="filtrar('Juventude')">🧑 Juventude</button>
-<button onclick="filtrar('Desporto')">⚽ Desporto</button><button onclick="filtrar('Sociedade')">🏙️ Sociedade</button>
-</div>
-<section><h2 id="nome">Destaques</h2><div class="grid" id="lista"></div></section>
-<div class="social"><h2>Segue-nos</h2>
-<a href="https://www.facebook.com/profile.php?id=100066830873105" target="_blank">Facebook - Dádiva de Deus</a>
-<a href="https://www.instagram.com/salomao_habacuc_" target="_blank">Instagram</a>
-<a href="https://youtube.com" target="_blank">YouTube</a><a href="https://tiktok.com" target="_blank">TikTok</a>
-<a href="#" onclick="whats('Olá, vim da Biblioteca Graça Divina');return false">WhatsApp</a></div>
-<footer>Biblioteca Graça Divina<br><br><button id="btnAdmin" onclick="abrirAdmin()">⚙️</button></footer>
-<div id="banner" onclick="whats('Olá, quero ANUNCIAR na Biblioteca')">📢 ANUNCIE AQUI</div>
-<nav id="menu">
-<div onclick="abrirArea('Todos')"><span>🏠</span>Início</div>
-<div onclick="abrirArea('Biblioteca')"><span>📖</span>Biblioteca</div>
-<div onclick="abrirArea('Livraria')"><span>🛍️</span>Livraria</div>
-<div onclick="abrirArea('Editora')"><span>🏢</span>Editora</div>
-<div onclick="document.querySelector('.social').scrollIntoView()"><span>👤</span>Mais</div>
-</nav>
-<div class="modal" id="mAnuncio"><div class="caixa"><h2>ANUNCIE AQUI</h2>
-<p>A tua igreja, escola ou negócio visto por todos.</p><p>O livro abre em <b id="conta">5</b> segundos...</p>
-<a href="#" onclick="whats('Olá, quero anunciar');return false">Quero anunciar</a>
-<button class="btn" id="btnCont" disabled onclick="continuar()">Aguarda...</button></div></div>
-<div class="modal" id="mPago"><div class="caixa"><h2 id="pT">Comprar</h2><p id="pPreco"></p>
-<p><b>Pagamento:</b><br><span id="pDados">Multicaixa Express</span></p>
-<a href="#" onclick="whats('Olá, paguei, quero enviar comprovativo');return false">Enviar comprovativo</a>
-<button class="btn" onclick="mPago.style.display='none'">Fechar</button></div></div>
-<script>
-var area="Todos",linkAtual="#",lerTexto="Ler agora";
-var cores=["#7c2d12","#1e3a8a","#065f46","#9d174d","#0f766e","#854d0e","#0e7490","#7e22ce","#15803d","#b91c1c"];
-var T=[
-"O Poder da Oração|E. M. Bounds|Igreja","Vida com Propósito|Rick Warren|Igreja",
-"O Peregrino|John Bunyan|Igreja","Fé que Move Montes|A. W. Tozer|Igreja",
-"Bíblia Almeida|Bíblia Normal|Igreja|https://www.bible.com/pt/bible/212/GEN.1.ARC",
-"Bíblia de Estudo|Comentários|Igreja|https://www.bible.com/pt",
-"Bíblia Jovem|Linguagem simples|Igreja|https://www.bible.com/pt/bible/129/GEN.1.NVI",
-"Martinho Lutero|Reforma|Igreja","João Calvino|Teologia|Igreja","John Wesley|Metodismo|Igreja",
-"Charles Spurgeon|Pregações|Igreja","Igreja na América|EUA e América Latina|Igreja",
-"Igreja na África do Sul|Avivamento|Igreja","Igreja na Nigéria|Avivamento|Igreja",
-"Igreja em Angola|História|Igreja","Igreja em Moçambique|História|Igreja",
-"Igreja no Brasil|Avivamento|Igreja","História da Igreja|Primitiva até hoje|Igreja",
-"Hinário Cristão|Cânticos|Igreja","Teologia e Doutrina|Conhecimento de Deus|Igreja",
-"Gramática Portuguesa|Escola|Escola","Matemática Escolar|Exercícios|Escola",
-"Ciências Naturais|Biologia Física Química|Escola","História Universal|Escola|Escola",
-"Geografia do Mundo|Continentes|Escola","Dicionário Português|Escola|Escola|https://www.dicio.com.br/",
-"Sócrates|Filosofia Grega|Filosofia","Platão|A República|Filosofia","Aristóteles|Ética|Filosofia",
-"Pitágoras|Matemática|Filosofia","Descartes|Filosofia Moderna|Filosofia",
-"Santo Agostinho|Confissões|Filosofia","Filosofia Africana|Pensadores|Filosofia",
-"Histórias de Moçambique|Contos|Mundo","Literatura Moçambicana|Mia Couto|Mundo",
-"História de Angola|Angola|Mundo","Contos de África|África|Mundo",
-"África do Sul|História|Mundo","Nigéria|Literatura|Mundo",
-"Continente Americano|Norte e Sul|Mundo","Estados Unidos|História|Mundo",
-"Brasil|Clássicos|Mundo","Portugal|Clássicos|Mundo","Europa|História|Mundo",
-"Ásia|China Índia Japão|Mundo","Austrália e Oceania|Continente|Mundo",
-"Clássicos do Mundo|Mundo inteiro|Mundo|https://www.gutenberg.org/browse/languages/pt",
-"Juventude com Propósito|Jovens|Juventude","Futebol e Desporto|Regras|Desporto",
-"Sociedade e Cidadania|Sociedade|Sociedade"];
-var livros=T.map(function(x,i){var p=x.split("|");return{t:p[0],a:p[1],c:p[2],cor:cores[i%10],
-l:p[3]||"https://archive.org/search?query="+encodeURIComponent(p[0]+" "+p[1])}});
-livros.push({t:"Livro Premium",a:"Livraria",c:"Livraria",cor:"#14532d",l:"#",p:"2.500 Kz"});
-livros.push({t:"Publica o Teu Livro",a:"Editora",c:"Editora",cor:"#713f12",l:"#",p:"Orçamento"});
-try{var extras=JSON.parse(localStorage.getItem("livrosBGD")||"[]");livros=livros.concat(extras)}catch(e){var extras=[]}
-function lingua(x){var m={pt:["Conhecimento que transforma vidas","Ler agora"],
-en:["Knowledge that transforms lives","Read now"],es:["Conocimiento que transforma vidas","Leer ahora"],
-fr:["La connaissance qui transforme des vies","Lire maintenant"]};
-sub.textContent=m[x][0];lerTexto=m[x][1];mostrar()}
-function whats(m){var n=localStorage.getItem("whatsBGD")||"";
-window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank")}
-function abrirArea(x){area=(x=="Biblioteca")?"Todos":x;nome.textContent=(x=="Todos")?"Destaques":x;
-mostrar();window.scrollTo(0,750)}
-function filtrar(x){area=x;nome.textContent=(x=="Todos")?"Destaques":x;mostrar()}
-function mostrar(){var q=busca.value.toLowerCase(),h="";
-livros.forEach(function(b,i){var dentro=(area=="Todos")?!b.p:b.c==area;if(q)dentro=!b.p;
-if(!dentro||(b.t+" "+b.a+" "+b.c).toLowerCase().indexOf(q)<0)return;
-var btn=b.p?'<button onclick="comprar('+i+')">Comprar '+b.p+'</button>'
-:'<button onclick="ler('+i+')">'+lerTexto+'</button>';
-h+='<div class="card"><div class="cover" style="background:'+b.cor+'">'+b.t+'<small>'+b.a+'</small></div><p><b>'+b.t+'</b><br>'+b.a+'<br>'+b.c+'</p>'+btn
-+'<div class="trad">🌐 <button onclick="trad('+i+',\'en\')">EN</button><button onclick="trad('+i+',\'es\')">ES</button><button onclick="trad('+i+',\'fr\')">FR</button></div></div>'});
-lista.innerHTML=h||"<p>Nenhum livro encontrado.</p>"}
-function ler(i){linkAtual=livros[i].l;var s=5;mAnuncio.style.display="flex";
-btnCont.disabled=true;btnCont.textContent="Aguarda...";conta.textContent=s;
-var iv=setInterval(function(){s--;conta.textContent=s;
-if(s<=0){clearInterval(iv);btnCont.disabled=false;btnCont.textContent="Continuar para o livro"}},1000)}
-function continuar(){mAnuncio.style.display="none";window.open(linkAtual,"_blank")}
-function trad(i,l){window.open("https://translate.google.com/translate?sl=pt&tl="+l+"&u="+encodeURIComponent(livros[i].l),"_blank")}
-function comprar(i){pT.textContent=livros[i].t;pPreco.textContent="Preço: "+livros[i].p;
-pDados.textContent=localStorage.getItem("pagoBGD")||"Multicaixa Express";mPago.style.display="flex"}
-function abrirAdmin(){admin.style.display="block";admin.scrollIntoView()}
-function entrar(){if(senha.value=="1234"){login.style.display="none";areaAdmin.style.display="block";
-alert("Bem-vindo, Salomão!")}else alert("Senha errada. É 1234")}
-function guardar(){if(inW.value)localStorage.setItem("whatsBGD",inW.value.replace(/\D/g,""));
-if(inP.value)localStorage.setItem("pagoBGD",inP.value);
-if(inL.value){localStorage.setItem("logoBGD",inL.value);logo.innerHTML='<img src="'+inL.value+'">'}alert("Guardado!")}
-function add(){if(!inT.value)return alert("Escreve o título");
-var b={t:inT.value,a:inA.value,l:inLink.value||"#",p:inPreco.value,c:inC.value,cor:"#1d4ed8"};
-extras.push(b);localStorage.setItem("livrosBGD",JSON.stringify(extras));livros.push(b);mostrar();alert("Livro adicionado!")}
-var lg=localStorage.getItem("logoBGD");if(lg)logo.innerHTML='<img src="'+lg+'">';
-mostrar();
-</script>
-</body></html>
-
+<h3>📱 Contactos</h3>
+<p><b>WhatsApp</b> (2449XXXXXXXX):</p><input id="inW">
+<h3>💳 Pagamentos</h3>
+<p><b>Multicaixa Express:</b></p><input id="inMulticaixa" placeholder="9XX XXX XXX">
+<p><b>IBAN:</b></p><input id="inIBAN" placeholder="AO06 ....">
+<p><b>Payoneer</b> (só email):</p><input id="inPayoneer" placeholder="teu@email.com">
+<p><b>PayPal</b> (só email):</p><input id="inPayPal" placeholder="teu@email.com">
+<p><b>Wise</b> (só email):</p><input id="inWise" placeholder="teu@email.com">
+<h
