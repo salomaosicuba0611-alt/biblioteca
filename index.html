@@ -73,4 +73,135 @@ Depois de pagar, manda o comprovativo no WhatsApp.</div>
 <p><b>Payoneer</b> (só email):</p><input id="inPayoneer" placeholder="teu@email.com">
 <p><b>PayPal</b> (só email):</p><input id="inPayPal" placeholder="teu@email.com">
 <p><b>Wise</b> (só email):</p><input id="inWise" placeholder="teu@email.com">
-<h
+<h3>🖼️ Imagens</h3>
+<p><b>Logotipo:</b> escreve logo.png</p><input id="inL" placeholder="logo.png">
+<p><b>Fundo geral:</b> escreve fundo.jpg</p><input id="inF" placeholder="fundo.jpg">
+<button class="btn" onclick="guardar()">Guardar tudo</button>
+<button class="btn" onclick="removerFundo()">Remover fundo</button>
+<h3>📚 Adicionar Livro</h3>
+<input id="inT" placeholder="Título"><input id="inA" placeholder="Autor">
+<input id="inLink" placeholder="Link do livro"><input id="inPreco" placeholder="Preço (vazio = grátis)">
+<select id="inC"><option>Igreja</option><option>Escola</option><option>Filosofia</option><option>Mundo</option><option>Juventude</option><option>Desporto</option><option>Sociedade</option><option>Livraria</option><option>Editora</option></select>
+<button class="btn" onclick="add()">Adicionar livro</button></div>
+<br><button class="btn" onclick="admin.style.display='none'">Fechar</button></div>
+<div class="cats">
+<button onclick="filtrar('Todos')">✨ Destaques</button><button onclick="filtrar('Igreja')">⛪ Igreja</button>
+<button onclick="filtrar('Escola')">🎓 Escola</button><button onclick="filtrar('Filosofia')">🏛️ Filosofia</button>
+<button onclick="filtrar('Mundo')">🌍 Mundo</button><button onclick="filtrar('Juventude')">🧑 Juventude</button>
+<button onclick="filtrar('Desporto')">⚽ Desporto</button><button onclick="filtrar('Sociedade')">🏙️ Sociedade</button>
+</div>
+<section><h2 id="nome">Destaques</h2><div class="grid" id="lista"></div></section>
+<div class="social"><h2>Segue-nos</h2>
+<a href="https://www.facebook.com/profile.php?id=100066830873105" target="_blank">Facebook - Dádiva de Deus</a>
+<a href="https://www.instagram.com/salomao_habacuc_" target="_blank">Instagram</a>
+<a href="https://youtube.com" target="_blank">YouTube</a><a href="https://tiktok.com" target="_blank">TikTok</a>
+<a href="#" onclick="whats('Olá, vim da Biblioteca Graça Divina');return false">WhatsApp</a></div>
+<footer>Biblioteca Graça Divina<br><br><button id="btnAdmin" onclick="abrirAdmin()">⚙️</button></footer>
+<div id="banner" onclick="whats('Olá, quero ANUNCIAR na Biblioteca')">📢 ANUNCIE AQUI</div>
+<nav id="menu">
+<div onclick="abrirArea('Todos')"><span>🏠</span>Início</div>
+<div onclick="abrirArea('Biblioteca')"><span>📖</span>Biblioteca</div>
+<div onclick="abrirArea('Livraria')"><span>🛍️</span>Livraria</div>
+<div onclick="abrirArea('Editora')"><span>🏢</span>Editora</div>
+<div onclick="document.querySelector('.social').scrollIntoView()"><span>👤</span>Mais</div>
+</nav>
+<div class="modal" id="mAnuncio"><div class="caixa"><h2>ANUNCIE AQUI</h2>
+<p>A tua igreja, escola ou negócio visto por todos.</p><p>O livro abre em <b id="conta">5</b> segundos...</p>
+<a href="#" onclick="whats('Olá, quero anunciar');return false">Quero anunciar</a>
+<button class="btn" id="btnCont" disabled onclick="continuar()">Aguarda...</button></div></div>
+<div class="modal" id="mPago"><div class="caixa"><h2 id="pT">Comprar</h2><p id="pPreco"></p>
+<p><b>Pagamento:</b><br><span id="pDados"></span></p>
+<a href="#" onclick="whats('Olá, paguei, quero enviar comprovativo');return false">Enviar comprovativo</a>
+<button class="btn" onclick="mPago.style.display='none'">Fechar</button></div></div>
+<script>
+var area="Todos",linkAtual="#",lerTexto="Ler agora";
+var cores=["#7c2d12","#1e3a8a","#065f46","#9d174d","#0f766e","#854d0e","#0e7490","#7e22ce","#15803d","#b91c1c"];
+var T=[
+"O Poder da Oração|E. M. Bounds|Igreja","Vida com Propósito|Rick Warren|Igreja",
+"O Peregrino|John Bunyan|Igreja","Fé que Move Montes|A. W. Tozer|Igreja",
+"Bíblia Almeida|Bíblia Normal|Igreja|https://www.bible.com/pt/bible/212/GEN.1.ARC",
+"Bíblia de Estudo|Comentários|Igreja|https://www.bible.com/pt",
+"Bíblia Jovem|Linguagem simples|Igreja|https://www.bible.com/pt/bible/129/GEN.1.NVI",
+"Martinho Lutero|Reforma|Igreja","João Calvino|Teologia|Igreja","John Wesley|Metodismo|Igreja",
+"Charles Spurgeon|Pregações|Igreja","Igreja na América|EUA e América Latina|Igreja",
+"Igreja na África do Sul|Avivamento|Igreja","Igreja na Nigéria|Avivamento|Igreja",
+"Igreja em Angola|História|Igreja","Igreja em Moçambique|História|Igreja",
+"Igreja no Brasil|Avivamento|Igreja","História da Igreja|Primitiva até hoje|Igreja",
+"Hinário Cristão|Cânticos|Igreja","Teologia e Doutrina|Conhecimento de Deus|Igreja",
+"Gramática Portuguesa|Escola|Escola","Matemática Escolar|Exercícios|Escola",
+"Ciências Naturais|Biologia Física Química|Escola","História Universal|Escola|Escola",
+"Geografia do Mundo|Continentes|Escola","Dicionário Português|Escola|Escola|https://www.dicio.com.br/",
+"Sócrates|Filosofia Grega|Filosofia","Platão|A República|Filosofia","Aristóteles|Ética|Filosofia",
+"Pitágoras|Matemática|Filosofia","Descartes|Filosofia Moderna|Filosofia",
+"Santo Agostinho|Confissões|Filosofia","Filosofia Africana|Pensadores|Filosofia",
+"Histórias de Moçambique|Contos|Mundo","Literatura Moçambicana|Mia Couto|Mundo",
+"História de Angola|Angola|Mundo","Contos de África|África|Mundo",
+"África do Sul|História|Mundo","Nigéria|Literatura|Mundo",
+"Continente Americano|Norte e Sul|Mundo","Estados Unidos|História|Mundo",
+"Brasil|Clássicos|Mundo","Portugal|Clássicos|Mundo","Europa|História|Mundo",
+"Ásia|China Índia Japão|Mundo","Austrália e Oceania|Continente|Mundo",
+"Clássicos do Mundo|Mundo inteiro|Mundo|https://www.gutenberg.org/browse/languages/pt",
+"Juventude com Propósito|Jovens|Juventude","Futebol e Desporto|Regras|Desporto",
+"Sociedade e Cidadania|Sociedade|Sociedade"];
+var livros=T.map(function(x,i){var p=x.split("|");return{t:p[0],a:p[1],c:p[2],cor:cores[i%10],
+l:p[3]||"https://archive.org/search?query="+encodeURIComponent(p[0]+" "+p[1])}});
+livros.push({t:"Livro Premium",a:"Livraria",c:"Livraria",cor:"#14532d",l:"#",p:"2.500 Kz"});
+livros.push({t:"Publica o Teu Livro",a:"Editora",c:"Editora",cor:"#713f12",l:"#",p:"Orçamento"});
+try{var extras=JSON.parse(localStorage.getItem("livrosBGD")||"[]");livros=livros.concat(extras)}catch(e){var extras=[]}
+fetch("https://api.counterapi.dev/v1/biblioteca-graca-divina/leitores/up")
+.then(function(r){return r.json()}).then(function(d){numLeitores.textContent=d.count})
+.catch(function(){numLeitores.textContent="bem-vindo"});
+function textoPagamento(){var h="";
+[["Multicaixa","multicaixaBGD"],["IBAN","ibanBGD"],["Payoneer","payoneerBGD"],
+["PayPal","paypalBGD"],["Wise","wiseBGD"]].forEach(function(x){
+var v=localStorage.getItem(x[1]);if(v)h+="<b>"+x[0]+":</b> "+v+"<br>"});
+return h||"Multicaixa Express / Transferência<br>"}
+function mostrarPagamento(){pagamentoDados.innerHTML=textoPagamento()}
+function lingua(x){var m={pt:["Conhecimento que transforma vidas","Ler agora"],
+en:["Knowledge that transforms lives","Read now"],es:["Conocimiento que transforma vidas","Leer ahora"],
+fr:["La connaissance qui transforme des vies","Lire maintenant"]};
+sub.textContent=m[x][0];lerTexto=m[x][1];mostrar()}
+function whats(m){var n=localStorage.getItem("whatsBGD")||"";
+window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank")}
+function abrirArea(x){area=(x=="Biblioteca")?"Todos":x;nome.textContent=(x=="Todos")?"Destaques":x;
+mostrar();window.scrollTo(0,800)}
+function filtrar(x){area=x;nome.textContent=(x=="Todos")?"Destaques":x;mostrar()}
+function mostrar(){var q=busca.value.toLowerCase(),h="";
+livros.forEach(function(b,i){var dentro=(area=="Todos")?!b.p:b.c==area;if(q)dentro=!b.p;
+if(!dentro||(b.t+" "+b.a+" "+b.c).toLowerCase().indexOf(q)<0)return;
+var btn=b.p?'<button onclick="comprar('+i+')">Comprar '+b.p+'</button>'
+:'<button onclick="ler('+i+')">'+lerTexto+'</button>';
+h+='<div class="card"><div class="cover" style="background:'+b.cor+'">'+b.t+'<small>'+b.a+'</small></div><p><b>'+b.t+'</b><br>'+b.a+'<br>'+b.c+'</p>'+btn
++'<div class="trad">🌐 <button onclick="trad('+i+',\'en\')">EN</button><button onclick="trad('+i+',\'es\')">ES</button><button onclick="trad('+i+',\'fr\')">FR</button></div></div>'});
+lista.innerHTML=h||"<p>Nenhum livro encontrado.</p>"}
+function ler(i){linkAtual=livros[i].l;var s=5;mAnuncio.style.display="flex";
+btnCont.disabled=true;btnCont.textContent="Aguarda...";conta.textContent=s;
+var iv=setInterval(function(){s--;conta.textContent=s;
+if(s<=0){clearInterval(iv);btnCont.disabled=false;btnCont.textContent="Continuar para o livro"}},1000)}
+function continuar(){mAnuncio.style.display="none";window.open(linkAtual,"_blank")}
+function trad(i,l){window.open("https://translate.google.com/translate?sl=pt&tl="+l+"&u="+encodeURIComponent(livros[i].l),"_blank")}
+function comprar(i){pT.textContent=livros[i].t;pPreco.textContent="Preço: "+livros[i].p;
+pDados.innerHTML=textoPagamento();mPago.style.display="flex"}
+function abrirAdmin(){admin.style.display="block";admin.scrollIntoView()}
+function entrar(){if(senha.value=="1234"){login.style.display="none";areaAdmin.style.display="block";
+alert("Bem-vindo, Salomão!")}else alert("Senha errada. É 1234")}
+function guardar(){
+if(inW.value)localStorage.setItem("whatsBGD",inW.value.replace(/\D/g,""));
+if(inMulticaixa.value)localStorage.setItem("multicaixaBGD",inMulticaixa.value);
+if(inIBAN.value)localStorage.setItem("ibanBGD",inIBAN.value);
+if(inPayoneer.value)localStorage.setItem("payoneerBGD",inPayoneer.value);
+if(inPayPal.value)localStorage.setItem("paypalBGD",inPayPal.value);
+if(inWise.value)localStorage.setItem("wiseBGD",inWise.value);
+if(inL.value){localStorage.setItem("logoBGD",inL.value);logo.innerHTML='<img src="'+inL.value+'">'}
+if(inF.value){localStorage.setItem("fundoBGD",inF.value);
+document.body.style.backgroundImage="url("+inF.value+")"}
+mostrarPagamento();alert("Guardado!")}
+function removerFundo(){localStorage.removeItem("fundoBGD");document.body.style.backgroundImage="none"}
+function add(){if(!inT.value)return alert("Escreve o título");
+var b={t:inT.value,a:inA.value,l:inLink.value||"#",p:inPreco.value,c:inC.value,cor:"#1d4ed8"};
+extras.push(b);localStorage.setItem("livrosBGD",JSON.stringify(extras));livros.push(b);mostrar();alert("Livro adicionado!")}
+var lg=localStorage.getItem("logoBGD");if(lg)logo.innerHTML='<img src="'+lg+'">';
+var fd=localStorage.getItem("fundoBGD");if(fd)document.body.style.backgroundImage="url("+fd+")";
+mostrarPagamento();mostrar();
+</script>
+</body></html>
